@@ -26,6 +26,7 @@ import type {
   RunResponse,
   AutomationRequest,
   CloudEnvironmentDto,
+  CloudSessionDirectoryEntry,
   CloudSessionResponse,
   CreateCloudSessionRequest,
   RunnerDto,
@@ -45,6 +46,11 @@ import { allWorkflowsOptions } from '@/shared/api/allWorkflows';
 import type { Workflow } from '@/shared/api/workflowDocument';
 
 const POLL_MS = 10_000;
+
+/** Asked without `scope=org`, the list holds sessions, never the directory's entries. */
+function isSession(item: CloudSessionResponse | CloudSessionDirectoryEntry): item is CloudSessionResponse {
+  return 'status' in item;
+}
 
 export interface CloudViewModel {
   readonly sessions: readonly CloudSessionResponse[] | undefined;
@@ -72,9 +78,10 @@ export function useCloud(filter: KindFilter = 'all'): CloudViewModel {
     }),
   );
   const runners = useQuery(ready(listRunnersOptions()));
+  const listed = useMemo(() => sessions.data?.items.filter(isSession), [sessions.data]);
   const viewer = useViewer();
   return {
-    sessions: sessions.data?.items,
+    sessions: listed,
     runners: runners.data?.items,
     failure: failureOf(sessions.error ?? runners.error),
     viewer: viewer.login,

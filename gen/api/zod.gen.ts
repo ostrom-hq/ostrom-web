@@ -3460,6 +3460,25 @@ export const zCloudSessionsResponse = z.object({
 });
 
 /**
+ * CloudSessionDirectoryEntry
+ */
+export const zCloudSessionDirectoryEntry = z.object({
+    id: z.string(),
+    name: z.string(),
+    ownerId: z.string(),
+    ownerLogin: z.nullish(z.string()),
+    createdAt: z.string()
+});
+
+/**
+ * CloudSessionDirectoryPage
+ */
+export const zCloudSessionDirectoryPage = z.object({
+    items: z.array(zCloudSessionDirectoryEntry),
+    next: z.nullish(z.string())
+});
+
+/**
  * CreateCloudSessionRequest
  */
 export const zCreateCloudSessionRequest = z.object({
@@ -9693,13 +9712,17 @@ export const zListCloudSessionsQuery = z.object({
     limit: z.optional(z.int().check(z.gte(1), z.lte(50))),
     kind: z.optional(z.array(z.string())),
     owner: z.optional(z.string()),
-    status: z.optional(z.array(z.string()))
+    status: z.optional(z.array(z.string())),
+    scope: z.optional(z.string())
 });
 
 /**
- * A page of the caller's sessions, newest first, with the cursor of the next.
+ * A page of the caller's sessions (`CloudSessionsResponse`), or of the organization's directory with `scope=org` (`CloudSessionDirectoryPage`), newest first, with the cursor of the next.
  */
-export const zListCloudSessionsResponse = zCloudSessionsResponse;
+export const zListCloudSessionsResponse = z.union([
+    zCloudSessionsResponse,
+    zCloudSessionDirectoryPage
+]);
 
 /**
  * The agent, and what it starts with.

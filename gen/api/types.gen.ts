@@ -3473,6 +3473,25 @@ export type CloudSessionsResponse = {
 };
 
 /**
+ * CloudSessionDirectoryEntry
+ */
+export type CloudSessionDirectoryEntry = {
+    id: string;
+    name: string;
+    ownerId: string;
+    ownerLogin?: string | null;
+    createdAt: string;
+};
+
+/**
+ * CloudSessionDirectoryPage
+ */
+export type CloudSessionDirectoryPage = {
+    items: Array<CloudSessionDirectoryEntry>;
+    next?: string | null;
+};
+
+/**
  * CreateCloudSessionRequest
  */
 export type CreateCloudSessionRequest = {
@@ -20810,13 +20829,17 @@ export type ListCloudSessionsData = {
          * A status of session to list, `creating`, `running`, `pausing`, `paused`, `resuming`, `transferring`, `terminated` or `failed`; repeat it to list several.
          */
         status?: Array<string>;
+        /**
+         * `own` (the caller's sessions, the default) or `org` (the organization's directory).
+         */
+        scope?: string;
     };
     url: '/api/v1/cloud/sessions';
 };
 
 export type ListCloudSessionsErrors = {
     /**
-     * An unknown `kind` (`invalid_kind`) or `status` (`invalid_state`), or `owner` sent more than once (`invalid_query`).
+     * An unknown `kind` (`invalid_kind`) or `status` (`invalid_state`), `owner` or `scope` sent more than once, an unknown `scope`, a filter with `scope=org`, or an `owner` of the directory that is neither a member id nor a login (`invalid_query`).
      */
     400: ApiError;
     /**
@@ -20824,7 +20847,7 @@ export type ListCloudSessionsErrors = {
      */
     401: ApiError;
     /**
-     * `owner` names anyone but the caller (`forbidden`). Also: the credential may not call this operation (`forbidden`).
+     * `owner` names anyone but the caller (`forbidden`); with `scope=org`, an agent token without `sessions:session`, whose launch ended or that runs in no session (`credential_scope`). Also: the credential may not call this operation (`forbidden`).
      */
     403: ApiError;
     /**
@@ -20845,9 +20868,9 @@ export type ListCloudSessionsError = ListCloudSessionsErrors[keyof ListCloudSess
 
 export type ListCloudSessionsResponses = {
     /**
-     * A page of the caller's sessions, newest first, with the cursor of the next.
+     * A page of the caller's sessions (`CloudSessionsResponse`), or of the organization's directory with `scope=org` (`CloudSessionDirectoryPage`), newest first, with the cursor of the next.
      */
-    200: CloudSessionsResponse;
+    200: CloudSessionsResponse | CloudSessionDirectoryPage;
 };
 
 export type ListCloudSessionsResponse = ListCloudSessionsResponses[keyof ListCloudSessionsResponses];
