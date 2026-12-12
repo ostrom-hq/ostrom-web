@@ -51,7 +51,7 @@ function McpServers({ canManage }: { readonly canManage: boolean }): ReactElemen
         canManage={canManage}
       />
       {canManage ? (
-        <AddServerForm change={change} />
+        <AddServerForm change={change} team secretNames={(view.secrets ?? []).map((secret) => secret.name)} />
       ) : (
         <p className="o-screen__lead">{t('tools.mcp.access.membersNote')}</p>
       )}
@@ -68,6 +68,7 @@ function McpServers({ canManage }: { readonly canManage: boolean }): ReactElemen
                   calls={view.callsByServer?.[server.name] ?? 0}
                   missing={view.secrets === undefined ? [] : missingSecrets(server, view.secrets)}
                   busy={change.pending !== undefined}
+                  secretNames={(view.secrets ?? []).map((secret) => secret.name)}
                   actions={
                     canManage
                       ? {
@@ -76,6 +77,9 @@ function McpServers({ canManage }: { readonly canManage: boolean }): ReactElemen
                           },
                           remove: () => {
                             change.remove(server.name);
+                          },
+                          changeClientSecret: (oauth, secret) => {
+                            change.changeClientSecret(server, oauth, secret);
                           },
                         }
                       : undefined

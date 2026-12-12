@@ -33,6 +33,7 @@ export const FEATURES = [
   'import.teamcode.v1',
   'inference.queue.v1',
   'launches.limits.v1',
+  'mcp.oauth.v1',
   'mcp.personal.v1',
   'memory.v1',
   'notifications.push.test.v1',

@@ -2202,6 +2202,18 @@ export const zStdioSpecDto = z.object({
 });
 
 /**
+ * McpOAuthDto
+ */
+export const zMcpOAuthDto = z.object({
+    grant: z.string(),
+    clientId: z.nullish(z.string()),
+    clientSecret: z.nullish(z.string()),
+    scope: z.nullish(z.string()),
+    tokenEndpoint: z.nullish(z.string()),
+    clientAuth: z.nullish(z.string())
+});
+
+/**
  * McpServerDto
  */
 export const zMcpServerDto = z.object({
@@ -2220,7 +2232,11 @@ export const zMcpServerDto = z.object({
     createdAt: z.nullish(z.string()),
     state: z.nullish(z.string()),
     failure: z.nullish(z.string()),
-    owner: z.nullish(z.string())
+    owner: z.nullish(z.string()),
+    oauth: z.nullish(zMcpOAuthDto),
+    authorization: z.nullish(z.string()),
+    authorizeUrl: z.nullish(z.string()),
+    connection: z.nullish(z.string())
 });
 
 /**
@@ -2239,7 +2255,8 @@ export const zMcpAssignmentResponse = z.object({
     member: z.nullish(z.string()),
     tools: z.nullish(z.array(z.string())),
     credentialSecret: z.nullish(z.string()),
-    assignedAt: z.string()
+    assignedAt: z.string(),
+    connection: z.nullish(z.string())
 });
 
 /**
@@ -2293,6 +2310,15 @@ export const zArgumentPolicyRequest = z.object({
     conditions: z.optional(z.array(zArgumentConditionDto)),
     effect: z.string(),
     message: z.string()
+});
+
+/**
+ * McpConnectStartDto
+ */
+export const zMcpConnectStartDto = z.object({
+    status: z.string(),
+    authorizationUrl: z.nullish(z.string()),
+    host: z.nullish(z.string())
 });
 
 /**
@@ -2385,6 +2411,32 @@ export const zMcpHostedProcessesDto = z.object({
 export const zMcpHostedRestartDto = z.object({
     server: z.string(),
     member: z.nullish(z.string())
+});
+
+/**
+ * McpConnectionDto
+ */
+export const zMcpConnectionDto = z.object({
+    server: z.string(),
+    grant: z.string(),
+    account: z.string(),
+    personal: z.boolean(),
+    manageable: z.boolean(),
+    assigned: z.boolean(),
+    state: z.string(),
+    scope: z.nullish(z.string()),
+    requiredScope: z.nullish(z.string()),
+    expiresAt: z.nullish(z.string()),
+    connectedAt: z.nullish(z.string()),
+    failure: z.nullish(z.string())
+});
+
+/**
+ * McpConnectionsPage
+ */
+export const zMcpConnectionsPage = z.object({
+    items: z.array(zMcpConnectionDto),
+    redirectUri: z.string()
 });
 
 /**
@@ -6502,6 +6554,11 @@ export const zAttachCloudTerminalQuery = z.object({
  */
 export const zAttachCloudTerminalResponse = zApiError;
 
+/**
+ * The document.
+ */
+export const zMcpOAuthClientMetadataResponse = z.record(z.string(), zJsonElement);
+
 export const zInferenceModelsHeaders = z.pipe(z.transform(fromHeaders(['Ostrom-Org'])), z.object({
     'Ostrom-Org': z.optional(z.string())
 }));
@@ -8274,6 +8331,32 @@ export const zDeleteMcpArgumentPolicyPath = z.object({
  */
 export const zDeleteMcpArgumentPolicyResponse = z.void();
 
+export const zDisconnectMcpServerHeaders = z.pipe(z.transform(fromHeaders(['Ostrom-Org'])), z.object({
+    'Ostrom-Org': z.optional(z.string())
+}));
+
+export const zDisconnectMcpServerPath = z.object({
+    name: z.string()
+});
+
+/**
+ * Disconnected, or there was no connection.
+ */
+export const zDisconnectMcpServerResponse = z.void();
+
+export const zConnectMcpServerHeaders = z.pipe(z.transform(fromHeaders(['Ostrom-Org'])), z.object({
+    'Ostrom-Org': z.optional(z.string())
+}));
+
+export const zConnectMcpServerPath = z.object({
+    name: z.string()
+});
+
+/**
+ * Where to sign in, or the service account's token fetched.
+ */
+export const zConnectMcpServerResponse = zMcpConnectStartDto;
+
 export const zGetMcpSettingsHeaders = z.pipe(z.transform(fromHeaders(['Ostrom-Org'])), z.object({
     'Ostrom-Org': z.optional(z.string())
 }));
@@ -8349,6 +8432,15 @@ export const zRestartMcpHostedProcessHeaders = z.pipe(z.transform(fromHeaders(['
  */
 export const zRestartMcpHostedProcessResponse = z.void();
 
+export const zListMcpConnectionsHeaders = z.pipe(z.transform(fromHeaders(['Ostrom-Org'])), z.object({
+    'Ostrom-Org': z.optional(z.string())
+}));
+
+/**
+ * The servers, the caller's first, by name.
+ */
+export const zListMcpConnectionsResponse = zMcpConnectionsPage;
+
 export const zListMyMcpServersHeaders = z.pipe(z.transform(fromHeaders(['Ostrom-Org'])), z.object({
     'Ostrom-Org': z.optional(z.string())
 }));
@@ -8402,6 +8494,18 @@ export const zSaveMyMcpServerPath = z.object({
  * The server as saved.
  */
 export const zSaveMyMcpServerResponse = zMcpServerDto;
+
+export const zMcpOAuthCallbackQuery = z.object({
+    state: z.optional(z.string()),
+    code: z.optional(z.string()),
+    iss: z.optional(z.string()),
+    error: z.optional(z.string())
+});
+
+/**
+ * Any other error, in the same envelope.
+ */
+export const zMcpOAuthCallbackResponse = zApiError;
 
 export const zRelayMcpSessionHeaders = z.pipe(z.transform(fromHeaders(['Ostrom-Org'])), z.object({
     'Ostrom-Org': z.optional(z.string())

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 import type {
   ArgumentConditionDto,
+  McpOAuthDto,
   ArgumentPolicyResponse,
   ArgumentPolicyRequest,
   McpAssignmentResponse,
@@ -35,13 +36,111 @@ export function parseNames(text: string): string[] {
   return [...new Set(text.split(/[\s,]+/).filter((name) => name !== ''))];
 }
 
+export const OAUTH_GRANTS = ['authorization_code', 'client_credentials'] as const;
+export type OAuthGrant = (typeof OAUTH_GRANTS)[number];
+
+export function isOAuthGrant(value: string): value is OAuthGrant {
+  return OAUTH_GRANTS.some((grant) => grant === value);
+}
+
+export const CLIENT_AUTHS = ['client_secret_basic', 'client_secret_post', 'none'] as const;
+export type ClientAuth = (typeof CLIENT_AUTHS)[number];
+
+export function isClientAuth(value: string): value is ClientAuth {
+  return CLIENT_AUTHS.some((auth) => auth === value);
+}
+
+/** What the OAuth part of the form holds; no grant means no OAuth. */
+export interface OAuthDraft {
+  readonly grant: OAuthGrant | '';
+  /** Who signs in; a service account is always shared. */
+  readonly sharing: 'shared' | 'per-member';
+  readonly clientId: string;
+  /** The name of a secret, never a value. */
+  readonly clientSecret: string;
+  readonly scope: string;
+  readonly tokenEndpoint: string;
+  readonly clientAuth: ClientAuth | '';
+}
+
+export const NO_OAUTH: OAuthDraft = {
+  grant: '',
+  sharing: 'shared',
+  clientId: '',
+  clientSecret: '',
+  scope: '',
+  tokenEndpoint: '',
+  clientAuth: '',
+};
+
 export interface ServerDraft {
   readonly name: string;
   readonly url: string;
   readonly secrets: string;
+  readonly oauth?: OAuthDraft | undefined;
 }
 
-export type ServerDraftProblem = 'name' | 'url' | 'secret';
+export type OAuthProblem =
+  | 'oauthCredential'
+  | 'oauthClientId'
+  | 'oauthScope'
+  | 'oauthSecretName'
+  | 'oauthSecretNeedsId'
+  | 'oauthTokenEndpoint'
+  | 'oauthServiceAccount'
+  | 'oauthAuthNone'
+  | 'oauthAuthNeedsSecret';
+
+export type ServerDraftProblem = 'name' | 'url' | 'secret' | OAuthProblem;
+
+/** A client identifier: printable ASCII without spaces, at most 2048 (the relay's rule). */
+const CLIENT_ID = /^[\x21-\x7E]{1,2048}$/;
+/** OAuth scope tokens (RFC 6749), separated by single spaces, at most 1024 characters. */
+const SCOPE_TOKEN = /^[\x21\x23-\x5B\x5D-\x7E]+$/;
+
+export function isScope(value: string): boolean {
+  return value.length <= 1024 && value.split(' ').every((token) => SCOPE_TOKEN.test(token));
+}
+
+function isTokenEndpoint(value: string): boolean {
+  return value.startsWith('https://') && value.length <= 2048 && /^[^\s\p{Cc}]+$/u.test(value);
+}
+
+/** What the relay refuses in an OAuth setup, in the order the form reads, or the setup to send. */
+export function checkOAuth(
+  draft: OAuthDraft,
+  hasCredential: boolean,
+): { readonly problem: OAuthProblem } | { readonly oauth: McpOAuthDto | undefined } {
+  if (draft.grant === '') return { oauth: undefined };
+  if (hasCredential) return { problem: 'oauthCredential' };
+  const clientId = draft.clientId.trim();
+  const clientSecret = draft.clientSecret.trim();
+  const scope = draft.scope.trim();
+  const tokenEndpoint = draft.tokenEndpoint.trim();
+  if (clientId !== '' && !CLIENT_ID.test(clientId)) return { problem: 'oauthClientId' };
+  if (scope !== '' && !isScope(scope)) return { problem: 'oauthScope' };
+  if (clientSecret !== '' && !SECRET_NAME.test(clientSecret)) return { problem: 'oauthSecretName' };
+  if (clientSecret !== '' && clientId === '') return { problem: 'oauthSecretNeedsId' };
+  if (draft.clientAuth === 'none' && clientSecret !== '') return { problem: 'oauthAuthNone' };
+  if (
+    (draft.clientAuth === 'client_secret_basic' || draft.clientAuth === 'client_secret_post') &&
+    clientSecret === ''
+  )
+    return { problem: 'oauthAuthNeedsSecret' };
+  const oauth: McpOAuthDto = { grant: draft.grant };
+  if (clientId !== '') oauth.clientId = clientId;
+  if (clientSecret !== '') oauth.clientSecret = clientSecret;
+  if (scope !== '') oauth.scope = scope;
+  if (draft.clientAuth !== '') oauth.clientAuth = draft.clientAuth;
+  if (draft.grant === 'client_credentials') {
+    if (clientId === '' || clientSecret === '') return { problem: 'oauthServiceAccount' };
+    if (tokenEndpoint !== '') {
+      if (!isTokenEndpoint(tokenEndpoint)) return { problem: 'oauthTokenEndpoint' };
+      oauth.tokenEndpoint = tokenEndpoint;
+    }
+  }
+  return { oauth };
+}
 
 /** What stops the server from being added, in the order the form reads, or the server to send. */
 export function checkServer(
@@ -54,8 +153,15 @@ export function checkServer(
   const secretNames = parseNames(draft.secrets);
   const wrong = secretNames.find((secret) => !SECRET_NAME.test(secret));
   if (wrong !== undefined) return { problem: 'secret', detail: wrong };
+  const oauthDraft = draft.oauth ?? NO_OAUTH;
+  const checked = checkOAuth(oauthDraft, secretNames.length > 0);
+  if ('problem' in checked) return { problem: checked.problem };
   // `shared`: one credential for everyone, the org secrets above; the server takes `shared` or `per-member` only.
-  return { server: { name, url, transport: 'http', secretNames, enabled: true, scope: 'shared' } };
+  // A service account is one identity for everyone; a sign-in is shared or each member's own.
+  const scope = oauthDraft.grant === 'authorization_code' ? oauthDraft.sharing : 'shared';
+  const server: McpServerDto = { name, url, transport: 'http', secretNames, enabled: true, scope };
+  if (checked.oauth !== undefined) server.oauth = checked.oauth;
+  return { server };
 }
 
 /** The secrets a server needs that the organization does not have: its calls fail until they exist. */

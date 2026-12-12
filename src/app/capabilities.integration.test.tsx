@@ -139,6 +139,7 @@ describe('features the server does not serve', () => {
     ['/usage', 'Usage review'],
     ['/cloud', 'Cloud agents'],
     ['/import', 'Import'],
+    ['/mcp/connections', 'MCP connections'],
   ])('tells a direct address to %s that the screen is not available here', async (path, name) => {
     serving(['github.v1']);
     visit(path);

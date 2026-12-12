@@ -30,6 +30,7 @@ export const NAV_LINKS = [
   { to: '/audit', label: 'audit' },
   { to: '/policy', label: 'policy' },
   { to: '/mcp', label: 'mcp' },
+  { to: '/mcp/connections', label: 'mcpConnections', feature: 'mcp.oauth.v1' },
   { to: '/me/mcp', label: 'myMcp', feature: 'mcp.personal.v1' },
   { to: '/secrets', label: 'secrets' },
   { to: '/environment', label: 'environment', feature: 'environment.v1', adminOnly: true },

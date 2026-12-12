@@ -2193,6 +2193,18 @@ export type StdioSpecDto = {
 };
 
 /**
+ * McpOAuthDto
+ */
+export type McpOAuthDto = {
+    grant: string;
+    clientId?: string | null;
+    clientSecret?: string | null;
+    scope?: string | null;
+    tokenEndpoint?: string | null;
+    clientAuth?: string | null;
+};
+
+/**
  * McpServerDto
  */
 export type McpServerDto = {
@@ -2212,6 +2224,10 @@ export type McpServerDto = {
     state?: string | null;
     failure?: string | null;
     owner?: string | null;
+    oauth?: McpOAuthDto | null;
+    authorization?: string | null;
+    authorizeUrl?: string | null;
+    connection?: string | null;
 };
 
 /**
@@ -2231,6 +2247,7 @@ export type McpAssignmentResponse = {
     tools?: Array<string> | null;
     credentialSecret?: string | null;
     assignedAt: string;
+    connection?: string | null;
 };
 
 /**
@@ -2284,6 +2301,15 @@ export type ArgumentPolicyRequest = {
     conditions?: Array<ArgumentConditionDto>;
     effect: string;
     message: string;
+};
+
+/**
+ * McpConnectStartDto
+ */
+export type McpConnectStartDto = {
+    status: string;
+    authorizationUrl?: string | null;
+    host?: string | null;
 };
 
 /**
@@ -2380,6 +2406,32 @@ export type McpHostedProcessesDto = {
 export type McpHostedRestartDto = {
     server: string;
     member?: string | null;
+};
+
+/**
+ * McpConnectionDto
+ */
+export type McpConnectionDto = {
+    server: string;
+    grant: string;
+    account: string;
+    personal: boolean;
+    manageable: boolean;
+    assigned: boolean;
+    state: string;
+    scope?: string | null;
+    requiredScope?: string | null;
+    expiresAt?: string | null;
+    connectedAt?: string | null;
+    failure?: string | null;
+};
+
+/**
+ * McpConnectionsPage
+ */
+export type McpConnectionsPage = {
+    items: Array<McpConnectionDto>;
+    redirectUri: string;
 };
 
 /**
@@ -7415,6 +7467,41 @@ export type AttachCloudTerminalResponses = {
 };
 
 export type AttachCloudTerminalResponse = AttachCloudTerminalResponses[keyof AttachCloudTerminalResponses];
+
+export type McpOAuthClientMetadataData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/v1/mcp/oauth/client.json';
+};
+
+export type McpOAuthClientMetadataErrors = {
+    /**
+     * The server's public URL is not HTTPS (`not_found`).
+     */
+    404: ApiError;
+    /**
+     * An unexpected server error (`internal_error`). Retry later.
+     */
+    500: ApiError;
+    /**
+     * Any other error, in the same envelope.
+     */
+    default: ApiError;
+};
+
+export type McpOAuthClientMetadataError = McpOAuthClientMetadataErrors[keyof McpOAuthClientMetadataErrors];
+
+export type McpOAuthClientMetadataResponses = {
+    /**
+     * The document.
+     */
+    200: {
+        [key: string]: JsonElement;
+    };
+};
+
+export type McpOAuthClientMetadataResponse = McpOAuthClientMetadataResponses[keyof McpOAuthClientMetadataResponses];
 
 export type InferenceModelsData = {
     body?: never;
@@ -14834,6 +14921,118 @@ export type DeleteMcpArgumentPolicyResponses = {
 
 export type DeleteMcpArgumentPolicyResponse = DeleteMcpArgumentPolicyResponses[keyof DeleteMcpArgumentPolicyResponses];
 
+export type DisconnectMcpServerData = {
+    body?: never;
+    headers?: {
+        /**
+         * The id of the organization the request acts in. Required when the signed-in person is a member of several organizations; without it, a person with exactly one active membership acts in that organization. Missing while several memberships are active, 409 `org_required` (`error.type`, the usual `ApiError` body); an organization the person is not a member of, 404, as for anything of another organization. A token bound to one organization (device, agent, runner, service key) acts in its own organization.
+         */
+        'Ostrom-Org'?: string;
+    };
+    path: {
+        /**
+         * The server's name, unique in the organization.
+         */
+        name: string;
+    };
+    query?: never;
+    url: '/api/v1/mcp/servers/{name}/connection';
+};
+
+export type DisconnectMcpServerErrors = {
+    /**
+     * No credential, or an unknown, expired or revoked one (`unauthorized`).
+     */
+    401: ApiError;
+    /**
+     * A person only (`mcp.oauth.v1`): a service key, an agent or a device token is refused (`forbidden`). Or a shared server an administrator connects. Also: the credential may not call this operation (`forbidden`).
+     */
+    403: ApiError;
+    /**
+     * No server the caller reaches or administers uses OAuth under this name (`not_found`).
+     */
+    404: ApiError;
+    /**
+     * An unexpected server error (`internal_error`). Retry later.
+     */
+    500: ApiError;
+    /**
+     * Any other error, in the same envelope.
+     */
+    default: ApiError;
+};
+
+export type DisconnectMcpServerError = DisconnectMcpServerErrors[keyof DisconnectMcpServerErrors];
+
+export type DisconnectMcpServerResponses = {
+    /**
+     * Disconnected, or there was no connection.
+     */
+    204: void;
+};
+
+export type DisconnectMcpServerResponse = DisconnectMcpServerResponses[keyof DisconnectMcpServerResponses];
+
+export type ConnectMcpServerData = {
+    body?: never;
+    headers?: {
+        /**
+         * The id of the organization the request acts in. Required when the signed-in person is a member of several organizations; without it, a person with exactly one active membership acts in that organization. Missing while several memberships are active, 409 `org_required` (`error.type`, the usual `ApiError` body); an organization the person is not a member of, 404, as for anything of another organization. A token bound to one organization (device, agent, runner, service key) acts in its own organization.
+         */
+        'Ostrom-Org'?: string;
+    };
+    path: {
+        /**
+         * The server's name, unique in the organization.
+         */
+        name: string;
+    };
+    query?: never;
+    url: '/api/v1/mcp/servers/{name}/connection';
+};
+
+export type ConnectMcpServerErrors = {
+    /**
+     * No credential, or an unknown, expired or revoked one (`unauthorized`).
+     */
+    401: ApiError;
+    /**
+     * Not a person, not from a browser session (`browser_session_required`), or a shared server an administrator connects (`forbidden`). Also: the credential may not call this operation (`forbidden`).
+     */
+    403: ApiError;
+    /**
+     * No server the caller reaches or administers uses OAuth under this name (`not_found`).
+     */
+    404: ApiError;
+    /**
+     * The authorization server offers no PKCE (`mcp_oauth_no_pkce`), no way to register (`mcp_oauth_client_required`), or another issuer than the client ID's (`mcp_oauth_server_changed`).
+     */
+    409: ApiError;
+    /**
+     * An unexpected server error (`internal_error`). Retry later.
+     */
+    500: ApiError;
+    /**
+     * The MCP server or its authorization server could not be reached or read (`mcp_oauth_unreachable`, `mcp_oauth_discovery`, `mcp_oauth_registration`, `mcp_oauth_token`), or refused the client credentials (`mcp_oauth_failed`). Never the server's own description.
+     */
+    503: ApiError;
+    /**
+     * Any other error, in the same envelope.
+     */
+    default: ApiError;
+};
+
+export type ConnectMcpServerError = ConnectMcpServerErrors[keyof ConnectMcpServerErrors];
+
+export type ConnectMcpServerResponses = {
+    /**
+     * Where to sign in, or the service account's token fetched.
+     */
+    200: McpConnectStartDto;
+};
+
+export type ConnectMcpServerResponse = ConnectMcpServerResponses[keyof ConnectMcpServerResponses];
+
 export type GetMcpSettingsData = {
     body?: never;
     headers?: {
@@ -15148,6 +15347,49 @@ export type RestartMcpHostedProcessResponses = {
 
 export type RestartMcpHostedProcessResponse = RestartMcpHostedProcessResponses[keyof RestartMcpHostedProcessResponses];
 
+export type ListMcpConnectionsData = {
+    body?: never;
+    headers?: {
+        /**
+         * The id of the organization the request acts in. Required when the signed-in person is a member of several organizations; without it, a person with exactly one active membership acts in that organization. Missing while several memberships are active, 409 `org_required` (`error.type`, the usual `ApiError` body); an organization the person is not a member of, 404, as for anything of another organization. A token bound to one organization (device, agent, runner, service key) acts in its own organization.
+         */
+        'Ostrom-Org'?: string;
+    };
+    path?: never;
+    query?: never;
+    url: '/api/v1/mcp/connections';
+};
+
+export type ListMcpConnectionsErrors = {
+    /**
+     * No credential, or an unknown, expired or revoked one (`unauthorized`).
+     */
+    401: ApiError;
+    /**
+     * A person only (`mcp.oauth.v1`): a service key, an agent or a device token is refused (`forbidden`). Also: the credential may not call this operation (`forbidden`).
+     */
+    403: ApiError;
+    /**
+     * An unexpected server error (`internal_error`). Retry later.
+     */
+    500: ApiError;
+    /**
+     * Any other error, in the same envelope.
+     */
+    default: ApiError;
+};
+
+export type ListMcpConnectionsError = ListMcpConnectionsErrors[keyof ListMcpConnectionsErrors];
+
+export type ListMcpConnectionsResponses = {
+    /**
+     * The servers, the caller's first, by name.
+     */
+    200: McpConnectionsPage;
+};
+
+export type ListMcpConnectionsResponse = ListMcpConnectionsResponses[keyof ListMcpConnectionsResponses];
+
 export type ListMyMcpServersData = {
     body?: never;
     headers?: {
@@ -15355,6 +15597,60 @@ export type SaveMyMcpServerResponses = {
 };
 
 export type SaveMyMcpServerResponse = SaveMyMcpServerResponses[keyof SaveMyMcpServerResponses];
+
+export type McpOAuthCallbackData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * The state of the start.
+         */
+        state?: string;
+        /**
+         * The authorization code.
+         */
+        code?: string;
+        /**
+         * The authorization server's issuer.
+         */
+        iss?: string;
+        /**
+         * The authorization server's refusal; only a plain code is kept.
+         */
+        error?: string;
+    };
+    url: '/api/v1/mcp/oauth/callback';
+};
+
+export type McpOAuthCallbackErrors = {
+    /**
+     * No credential, or an unknown, expired or revoked one (`unauthorized`).
+     */
+    401: ApiError;
+    /**
+     * The credential may not call this operation (`forbidden`).
+     */
+    403: ApiError;
+    /**
+     * An unexpected server error (`internal_error`). Retry later.
+     */
+    500: ApiError;
+    /**
+     * Any other error, in the same envelope.
+     */
+    default: ApiError;
+};
+
+export type McpOAuthCallbackError = McpOAuthCallbackErrors[keyof McpOAuthCallbackErrors];
+
+export type McpOAuthCallbackResponses = {
+    /**
+     * Any other error, in the same envelope.
+     */
+    default: ApiError;
+};
+
+export type McpOAuthCallbackResponse = McpOAuthCallbackResponses[keyof McpOAuthCallbackResponses];
 
 export type RelayMcpSessionData = {
     body?: never;

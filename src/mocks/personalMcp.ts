@@ -10,6 +10,7 @@ import type { McpServerDto } from '@gen/api/types.gen';
 import { zMcpServerDto } from '@gen/api/zod.gen';
 import { type HttpHandler, HttpResponse } from 'msw';
 import { readJson, refusal } from './http';
+import { oauthFrom } from './mcpOAuth';
 
 /** The demo person's own MCP servers (`mcp.personal.v1`), relayed to them alone; the team's share their namespace. */
 export interface PersonalMcpState {
@@ -63,6 +64,9 @@ export function createPersonalMcpHandlers(
       scope: 'per-member',
       secretNames: body.data.secretNames ?? [],
       owner: deps.me(),
+      ...(body.data.oauth === undefined || body.data.oauth === null
+        ? {}
+        : { oauth: oauthFrom(body.data.oauth) }),
     };
     return { server };
   };
