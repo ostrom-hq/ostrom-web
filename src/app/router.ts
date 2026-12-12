@@ -15,6 +15,7 @@ import { forecastsSearchSchema } from '@/features/forecasts/route';
 import { artifactsSearchSchema } from '@/features/sharing/route';
 import { usageReviewSearchSchema } from '@/features/usageReview/route';
 import { githubSearchSchema } from '@/features/github/route';
+import { connectionsSearchSchema } from '@/features/tools/route';
 import { inviteToken } from '@/features/onboarding/route';
 import { fragmentValue, useEmailLinkStore, useSetupLinkStore } from '@/features/signin/route';
 // The yes screens are in the first download: an approver opens a link to one on a phone, and a screen fetched after the
@@ -203,6 +204,13 @@ const mcpRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/mcp',
   component: lazyRouteComponent(async () => import('@/features/tools'), 'McpScreen'),
+});
+/** `/mcp/connections`, where an authorization server's redirect comes back (`?connected=<server>` or `?error=<type>`). */
+const mcpConnectionsRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/mcp/connections',
+  validateSearch: connectionsSearchSchema,
+  component: lazyRouteComponent(async () => import('@/features/tools'), 'ConnectionsScreen'),
 });
 /** The team's skills and hooks, pinned by an administrator and delivered to members; what a member receives. */
 const skillsRoute = createRoute({
@@ -561,6 +569,7 @@ export const routeTree = rootRoute.addChildren([
   newWorkflowRoute,
   workflowRoute,
   mcpRoute,
+  mcpConnectionsRoute,
   policyRoute,
   secretsRoute,
   environmentRoute,

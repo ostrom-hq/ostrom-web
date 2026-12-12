@@ -961,6 +961,8 @@ describe('mock MCP servers and secrets', () => {
     expect((await listMcpServers({ throwOnError: true })).data.items.map((server) => server.name)).toEqual([
       'linear',
       'sentry',
+      'figma',
+      'ledger',
     ]);
     expect((await createMcpServer({ body: notion, throwOnError: true })).response.status).toBe(201);
     expect(await status(async () => createMcpServer({ body: notion, throwOnError: true }))).toBe(409);
@@ -1076,7 +1078,7 @@ describe('mock MCP servers and secrets', () => {
         rotateSecret({ path: { name: 'NOPE' }, body: { name: 'NOPE', value: 'x' }, throwOnError: true }),
       ),
     ).toBe(404);
-    expect((await listSecrets({ throwOnError: true })).data.items).toHaveLength(5);
+    expect((await listSecrets({ throwOnError: true })).data.items).toHaveLength(6);
   });
 
   it('refuses to delete a secret an MCP server uses, or one that does not exist', async () => {

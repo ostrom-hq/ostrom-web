@@ -2,7 +2,7 @@
 
 import { type DefaultBodyType, http, type HttpHandler, HttpResponse, type HttpResponseResolver, type RequestHandlerOptions as RequestHandlerOptions2 } from 'msw';
 
-import type { AcceptCloudTransferData, AcceptCloudTransferResponses, AcceptInvitationData, AcceptInvitationResponses, AcceptMemoryProposalResponses, AcknowledgeDirectiveData, AcknowledgeDirectiveResponses, AddGroupMemberResponses, AddInstanceAdminData, AddInstanceAdminResponses, AddTodoItemData, AddTodoItemResponses, AnswerApprovalData, AnswerApprovalResponses, AnswerCloudPermissionData, AnswerCloudPermissionResponses, AnswerDaemonListingData, AnswerDaemonListingResponses, AnswerDeviceLoginData, AnswerDeviceLoginResponses, AnswerGovernanceConfirmationData, AnswerGovernanceConfirmationResponses, AnswerWaitData, AnswerWaitResponses, ApplyMemoryReviewResponses, ArtifactsMcpResponses, AskGateData, AskGateResponses, AssignEnvironmentVariantData, AssignEnvironmentVariantResponses, AssignMcpServerData, AssignMcpServerResponses, BulkAssignEnvironmentVariantResponses, BulkUpdateRulesData, BulkUpdateRulesResponses, CancelAutomationRunResponses, CancelBillingSubscriptionResponses, CancelCloudTransferResponses, CancelInferenceRequestResponses, CancelRunResponses, CancelWaitResponses, CapabilitiesResponses, ChangeBillingPlanData, ChangeBillingPlanResponses, CheckAgentPolicyResponses, ClaimDirectiveData, ClaimDirectiveResponses, ClearHookAssignmentResponses, ClearSkillAssignmentResponses, ClientOptions, CloudRunnerAgentData, CloudRunnerAgentResponses, CloudRunnerEventsData, CloudRunnerEventsResponses, CloudRunnerFileResponses, CloudRunnerHeartbeatData, CloudRunnerHeartbeatResponses, CloudRunnerInputsAckData, CloudRunnerInputsAckResponses, CloudRunnerInputsData, CloudRunnerInputsResponses, CompleteTodoItemData, CompleteTodoItemResponses, ConsumeGateResponses, CreateArtifactTicketData, CreateArtifactTicketResponses, CreateArtifactUploadData, CreateArtifactUploadResponses, CreateAutomationData, CreateAutomationResponses, CreateBudgetOverrideData, CreateBudgetOverrideResponses, CreateCloudClusterData, CreateCloudClusterResponses, CreateCloudProfileData, CreateCloudProfileResponses, CreateCloudSessionData, CreateCloudSessionResponses, CreateEnvironmentVariantData, CreateEnvironmentVariantResponses, CreateGroupData, CreateGroupResponses, CreateInvitationLinkData, CreateInvitationLinkResponses, CreateLaunchData, CreateLaunchResponses, CreateMcpArgumentPolicyData, CreateMcpArgumentPolicyResponses, CreateMcpServerData, CreateMcpServerResponses, CreateMemoryData, CreateMemoryResponses, CreateMyEnvironmentVariantData, CreateMyEnvironmentVariantResponses, CreateMyMcpServerData, CreateMyMcpServerResponses, CreateOrgData, CreateOrgResponses, CreateRuleData, CreateRuleResponses, CreateSecretData, CreateSecretResponses, CreateServiceKeyData, CreateServiceKeyResponses, CreateSessionTodoData, CreateSessionTodoResponses, CreateSignInLinkResponses, CreateTokenData, CreateTokenResponses, CreateWaitData, CreateWaitResponses, CreateWebhookData, CreateWebhookResponses, CreateWorkflowData, CreateWorkflowResponses, DeclineCloudTransferResponses, DeleteArtifactResponses, DeleteArtifactStorageResponses, DeleteAutomationResponses, DeleteDeviceResponses, DeleteEnvironmentVariantResponses, DeleteGroupResponses, DeleteMcpArgumentPolicyResponses, DeleteMcpServerResponses, DeleteMyEnvironmentVariantResponses, DeleteMyMcpServerResponses, DeleteOrgData, DeleteOrgResponses, DeletePushDeviceResponses, DeleteRuleResponses, DeleteRunnerResponses, DeleteSecretResponses, DeleteServiceKeyResponses, DeleteWebhookResponses, DeleteWorkflowResponses, DeliverRunData, DeliverRunResponses, DeliverWorkflowSessionData, DeliverWorkflowSessionResponses, DisableAutomationResponses, DismissMemoryReviewResponses, DownloadHookResponses, DownloadRunnerHookData, DownloadRunnerHookResponses, DownloadRunnerSkillData, DownloadRunnerSkillResponses, DownloadSkillResponses, EnableAutomationResponses, EndLaunchResponses, EndSessionData, EndSessionResponses, EnrollSharedAccountData, EnrollSharedAccountResponses, ExchangeSignInLinkData, ExchangeSignInLinkResponses, ExcludeEnvironmentVariableResponses, FetchRunnerEnvironmentData, FetchRunnerEnvironmentResponses, FetchRunnerGithubTokenData, FetchRunnerGithubTokenResponses, FetchRunnerHooksData, FetchRunnerHooksResponses, FetchRunnerSkillsData, FetchRunnerSkillsResponses, FetchRunnerVariablesData, FetchRunnerVariablesResponses, ForgetMemoryResponses, GetAnalysisStateResponses, GetApiPricesResponses, GetApprovalQueueResponses, GetApprovalResponses, GetApprovalViewResponses, GetApproversGraphResponses, GetArtifactFileResponses, GetArtifactPolicyResponses, GetArtifactResponses, GetArtifactSettingsResponses, GetArtifactStorageResponses, GetArtifactUsageResponses, GetAutomationResponses, GetBillingResponses, GetCapacityResponses, GetCloudFilePolicyResponses, GetCloudInputResponses, GetCloudRuntimeResponses, GetCloudSessionResponses, GetCloudSettingsResponses, GetCloudTransferResponses, GetCompilerSettingsResponses, GetCurrentDirectiveResponses, GetCurrentPackageResponses, GetDeviceLoginResponses, GetDiscordLinkResponses, GetEnvironmentResponses, GetForecastsResponses, GetGateCatalogResponses, GetGatePolicyResponses, GetGateResponses, GetGithubAppConfigurationResponses, GetGithubAppResponses, GetGithubLinkResponses, GetGovernanceConfirmationResponses, GetGroupResponses, GetHookDeliveryResponses, GetInferenceQueueResponses, GetInferenceSettingsResponses, GetInstanceResponses, GetInstanceSettingsResponses, GetLaunchLimitsResponses, GetMcpSettingsResponses, GetMcpUsageResponses, GetMemberCapacityResponses, GetMemberGithubLinkResponses, GetMemberHookDeliveryResponses, GetMemberPolicyResponses, GetMemberSkillDeliveryResponses, GetMemoryCurationResponses, GetMeResponses, GetModelPolicyResponses, GetMyAccountResponses, GetMyBudgetResponses, GetNotificationPreferencesResponses, GetNotificationSettingsResponses, GetOrgMemberResponses, GetOrgResponses, GetPacingSettingsResponses, GetPackageResponses, GetPackageStatusResponses, GetPoolSizeResponses, GetReceiptBundleResponses, GetReceiptResponses, GetReplayResponses, GetRuleResponses, GetRunResponses, GetSessionDirectiveData, GetSessionDirectiveResponses, GetSessionResponses, GetSessionTodoResponses, GetSignedGatePolicyResponses, GetSkillDeliveryResponses, GetSlackLinkResponses, GetSpendingResponses, GetUsageResponses, GetUsageReviewResponses, GetUsageSummaryResponses, GetWaitResponses, GetWebhookResponses, GetWorkflowResponses, GetWorkflowSettingsResponses, GithubWebhookResponses, GrantSignUpData, GrantSignUpResponses, HandOverSharedAccountResponses, HealthResponses, HostCloudSessionResponses, ImportTeamCodeData, ImportTeamCodeResponses, IncludeEnvironmentVariableResponses, InferenceChatCompletionsResponses, InferenceMessagesResponses, InferenceModelsResponses, InferenceResponsesResponses, InterruptCloudSessionResponses, InviteOrgMembersData, InviteOrgMembersResponses, IssueCloudTerminalTicketResponses, IssueRunnerInferenceData, IssueRunnerInferenceResponses, LauncherLoginData, LauncherLoginResponses, LeaveOrgResponses, LinkDiscordResponses, LinkSignInProviderResponses, LinkSlackResponses, LinkTodoItemData, LinkTodoItemResponses, ListActivityResponses, ListApprovalsResponses, ListArtifactMembersResponses, ListArtifactsResponses, ListArtifactVersionsResponses, ListAuditResponses, ListAuthSessionsResponses, ListAutomationRunsResponses, ListAutomationsResponses, ListBillingInvoicesResponses, ListBudgetOverridesResponses, ListBudgetsResponses, ListChecksResponses, ListCloudClustersResponses, ListCloudEventsResponses, ListCloudInputsResponses, ListCloudProfilesResponses, ListCloudSessionsResponses, ListCloudSubagentsResponses, ListCloudTransferRecipientsResponses, ListCloudTransfersResponses, ListDecisionsResponses, ListDeviceFoldersResponses, ListDevicesResponses, ListEnvironmentAssignmentsResponses, ListEnvironmentVariantsResponses, ListGithubLinksResponses, ListGroupsResponses, ListHookAssignmentsResponses, ListHooksResponses, ListHookVersionsResponses, ListInstanceAdminsResponses, ListInstanceKeysResponses, ListInstanceSettingsResponses, ListInvitationsResponses, ListMcpArgumentPoliciesResponses, ListMcpAssignmentsResponses, ListMcpCallsResponses, ListMcpHostedProcessesResponses, ListMcpServersResponses, ListMemberDevicesResponses, ListMemberSkillInstallationsResponses, ListMemoryProposalsResponses, ListMemoryResponses, ListMemoryReviewsResponses, ListMyAuditResponses, ListMyEnvironmentVariantsResponses, ListMyMcpServersResponses, ListMyOrganizationsResponses, ListMySkillInstallationsResponses, ListMySkillsResponses, ListMySkillVersionsResponses, ListNotificationsResponses, ListOrgMembersResponses, ListOrgsResponses, ListPackageAuditResponses, ListPackagesResponses, ListPendingUsageResponses, ListPersonalEnvironmentVariantsResponses, ListPoolBudgetsResponses, ListPushDevicesResponses, ListReceiptKeysResponses, ListReceiptsResponses, ListReposResponses, ListResumableSessionsResponses, ListRulesResponses, ListRunnersResponses, ListRunsResponses, ListSecretsResponses, ListServiceKeysResponses, ListSessionsResponses, ListSharedAccountsResponses, ListSignInMethodsResponses, ListSkillAssignmentsResponses, ListSkillsResponses, ListSkillVersionsResponses, ListSupersededMemoryResponses, ListTeamsResponses, ListTodoStopHooksResponses, ListTokenScopesResponses, ListTokensResponses, ListUsageEventsResponses, ListUsageReconciliationsResponses, ListWaitsResponses, ListWebhookDeliveriesResponses, ListWebhooksResponses, ListWorkflowRunsResponses, ListWorkflowsResponses, LoadApiPriceDefaultsResponses, LogoutEverywhereResponses, LogoutResponses, MakeSharedAccountAccessOnlyResponses, MobileTokenData, MobileTokenResponses, NoteTodoItemData, NoteTodoItemResponses, OauthLoginCallbackResponses, OpenBillingPortalResponses, OpenRunnerLaunchData, OpenRunnerLaunchResponses, PauseCloudSessionResponses, PauseGroupMemberData, PauseGroupMemberResponses, PendingWorkflowSessionResponses, PinHookData, PinHookResponses, PinMySkillData, PinMySkillResponses, PinSkillData, PinSkillResponses, PollDeviceDaemonData, PollDeviceDaemonResponses, PollDeviceLoginData, PollDeviceLoginResponses, PollGithubDeviceLinkResponses, PreviewDirectiveResponses, PreviewInvitationData, PreviewInvitationResponses, PreviewPackageData, PreviewPackageResponses, PromoteEnvironmentVariantResponses, PromoteMcpServerResponses, PromoteSkillResponses, PublishArtifactData, PublishArtifactResponses, PublishArtifactVersionData, PublishArtifactVersionResponses, PublishDeviceFoldersData, PublishDeviceFoldersResponses, PublishHookVersionData, PublishHookVersionResponses, PublishMySkillVersionData, PublishMySkillVersionResponses, PublishSkillVersionData, PublishSkillVersionResponses, PutArtifactUploadChunkResponses, PutMcpSettingsData, PutMcpSettingsResponses, ReadHookVersionResponses, ReadMemoryResponses, ReadTodoContextResponses, ReceiveDiscordInteractionResponses, ReceiveSlackInteractionResponses, ReceiveStripeWebhookAliasData, ReceiveStripeWebhookAliasResponses, ReceiveStripeWebhookData, ReceiveStripeWebhookResponses, ReceiveWaitEventData, ReceiveWaitEventResponses, ReconcileUsageData, ReconcileUsageResponses, RecordTodoHookErrorData, RecordTodoHookErrorResponses, RecordUsageEventsData, RecordUsageEventsResponses, RefuseDaemonOrderData, RefuseDaemonOrderResponses, RegisterPushDeviceData, RegisterPushDeviceResponses, RegisterRunnerData, RegisterRunnerResponses, RejectMemoryProposalResponses, RelayMcpResponses, ReleaseGateResponses, RemoveGroupMemberResponses, RemoveInstanceAdminResponses, RemoveOrgMemberResponses, RemoveSharedAccountResponses, RenameDeviceData, RenameDeviceResponses, RenameOrgData, RenameOrgResponses, ReopenSessionResponses, ReportCheckData, ReportCheckResponses, ReportHooksMissingData, ReportHooksMissingResponses, ReportLocalGateDenialData, ReportLocalGateDenialResponses, ReportRunnerCheckData, ReportRunnerCheckResponses, ReportRunnerPreparationData, ReportRunnerPreparationResponses, ReportSeenData, ReportSeenResponses, ReportSessionActivityData, ReportSessionActivityResponses, ReportSkillInstallationsData, ReportSkillInstallationsResponses, RequestSignInEmailData, RequestSignInEmailResponses, RequestTodoDropData, RequestTodoDropResponses, ReserveGateResponses, ResetTodoData, ResetTodoResponses, RestartAnalysisResponses, RestartMcpHostedProcessData, RestartMcpHostedProcessResponses, RestoreMemoryResponses, RestoreMySkillResponses, RestorePackageResponses, RestoreSkillResponses, ResumeBillingSubscriptionResponses, ResumeCloudSessionResponses, RetireMySkillResponses, RetireSkillResponses, RetireSkillVersionResponses, RevokeAuthSessionResponses, RevokeBudgetOverrideData, RevokeBudgetOverrideResponses, RevokeInvitationResponses, RevokePackageData, RevokePackageResponses, RevokeTokenResponses, RotateAutomationSecretResponses, RotateSecretData, RotateSecretResponses, RotateTokenResponses, RotateWebhookSecretResponses, RunnerHeartbeatData, RunnerHeartbeatResponses, SaveArtifactSettingsData, SaveArtifactSettingsResponses, SaveArtifactStorageData, SaveArtifactStorageResponses, SaveAutomationData, SaveAutomationResponses, SaveCloudRuntimeData, SaveCloudRuntimeResponses, SaveCloudSettingsData, SaveCloudSettingsResponses, SaveCompilerSettingsData, SaveCompilerSettingsResponses, SaveGithubAppConfigurationData, SaveGithubAppConfigurationResponses, SaveInstanceSettingsData, SaveInstanceSettingsResponses, SaveMcpServerData, SaveMcpServerResponses, SaveMyMcpServerData, SaveMyMcpServerResponses, SavePoolBudgetData, SavePoolBudgetResponses, SaveWorkflowData, SaveWorkflowResponses, SaveWorkflowSettingsData, SaveWorkflowSettingsResponses, SearchMemoryResponses, SendCloudMessageData, SendCloudMessageResponses, SendNotificationData, SendNotificationResponses, SendTestPushResponses, SessionAliveResponses, SetApiPricesData, SetApiPricesResponses, SetBudgetData, SetBudgetResponses, SetCloudPermissionBypassData, SetCloudPermissionBypassResponses, SetCloudSessionEffortData, SetCloudSessionEffortResponses, SetCloudSessionGithubAccessData, SetCloudSessionGithubAccessResponses, SetCloudSessionModelData, SetCloudSessionModelResponses, SetGatePolicyData, SetGatePolicyResponses, SetHookAssignmentData, SetHookAssignmentResponses, SetHookAudienceData, SetHookAudienceResponses, SetInferenceSettingsData, SetInferenceSettingsResponses, SetLaunchLimitsData, SetLaunchLimitsResponses, SetMemberTodoStopHookData, SetMemberTodoStopHookResponses, SetMemoryCurationData, SetMemoryCurationResponses, SetModelPolicyData, SetModelPolicyResponses, SetNotificationPreferencesData, SetNotificationPreferencesResponses, SetNotificationSettingData, SetNotificationSettingResponses, SetPacingSettingsData, SetPacingSettingsResponses, SetSkillAssignmentData, SetSkillAssignmentResponses, SetSkillAudienceData, SetSkillAudienceResponses, ShareArtifactResponses, SignWorkflowReceiptData, SignWorkflowReceiptResponses, StartAnalysisResponses, StartBillingCheckoutData, StartBillingCheckoutResponses, StartDeviceLoginData, StartDeviceLoginResponses, StartGithubAppManifestResponses, StartGithubDeviceLinkResponses, StartReplayResponses, StartSessionData, StartSessionResponses, StartTodoItemData, StartTodoItemResponses, StartWorkflowRunData, StartWorkflowRunResponses, StopCloudSessionResponses, StopCloudTaskData, StopCloudTaskResponses, StopDeviceDaemonResponses, StopTodoSessionData, StopTodoSessionResponses, StreamCloudSessionResponses, StreamEventsResponses, StreamUsageResponses, TestArtifactStorageResponses, TestAutomationData, TestAutomationResponses, TestWebhookResponses, TransferCloudSessionData, TransferCloudSessionResponses, TransferOrgData, TransferOrgResponses, TriggerAutomationData, TriggerAutomationResponses, TriggerAutomationVersionData, TriggerAutomationVersionResponses, UnassignEnvironmentVariantResponses, UnassignMcpServerResponses, UnlinkDiscordResponses, UnlinkGithubResponses, UnlinkMemberGithubResponses, UnlinkSlackResponses, UnlockMobileAppData, UnlockMobileAppResponses, UnpinHookResponses, UnpinMySkillResponses, UnpinSkillResponses, UnshareArtifactResponses, UpdateArtifactData, UpdateArtifactResponses, UpdateCloudClusterData, UpdateCloudClusterResponses, UpdateCloudProfileData, UpdateCloudProfileResponses, UpdateEnvironmentVariantData, UpdateEnvironmentVariantResponses, UpdateGroupData, UpdateGroupResponses, UpdateMemberPolicyData, UpdateMemberPolicyResponses, UpdateMemoryData, UpdateMemoryResponses, UpdateMyEnvironmentVariantData, UpdateMyEnvironmentVariantResponses, UpdateOrgMemberData, UpdateOrgMemberResponses, UpdateRuleData, UpdateRuleResponses, UpdateSharedAccountData, UpdateSharedAccountResponses, UpdateWebhookData, UpdateWebhookResponses, UploadCloudFileResponses, VerifyReceiptResponses, VerifySignInEmailData, VerifySignInEmailResponses, WaitsMcpData, WaitsMcpResponses, WakeWaitsData, WakeWaitsResponses, WorkflowsMcpData, WorkflowsMcpResponses } from './types.gen';
+import type { AcceptCloudTransferData, AcceptCloudTransferResponses, AcceptInvitationData, AcceptInvitationResponses, AcceptMemoryProposalResponses, AcknowledgeDirectiveData, AcknowledgeDirectiveResponses, AddGroupMemberResponses, AddInstanceAdminData, AddInstanceAdminResponses, AddTodoItemData, AddTodoItemResponses, AnswerApprovalData, AnswerApprovalResponses, AnswerCloudPermissionData, AnswerCloudPermissionResponses, AnswerDaemonListingData, AnswerDaemonListingResponses, AnswerDeviceLoginData, AnswerDeviceLoginResponses, AnswerGovernanceConfirmationData, AnswerGovernanceConfirmationResponses, AnswerWaitData, AnswerWaitResponses, ApplyMemoryReviewResponses, ArtifactsMcpResponses, AskGateData, AskGateResponses, AssignEnvironmentVariantData, AssignEnvironmentVariantResponses, AssignMcpServerData, AssignMcpServerResponses, BulkAssignEnvironmentVariantResponses, BulkUpdateRulesData, BulkUpdateRulesResponses, CancelAutomationRunResponses, CancelBillingSubscriptionResponses, CancelCloudTransferResponses, CancelInferenceRequestResponses, CancelRunResponses, CancelWaitResponses, CapabilitiesResponses, ChangeBillingPlanData, ChangeBillingPlanResponses, CheckAgentPolicyResponses, ClaimDirectiveData, ClaimDirectiveResponses, ClearHookAssignmentResponses, ClearSkillAssignmentResponses, ClientOptions, CloudRunnerAgentData, CloudRunnerAgentResponses, CloudRunnerEventsData, CloudRunnerEventsResponses, CloudRunnerFileResponses, CloudRunnerHeartbeatData, CloudRunnerHeartbeatResponses, CloudRunnerInputsAckData, CloudRunnerInputsAckResponses, CloudRunnerInputsData, CloudRunnerInputsResponses, CompleteTodoItemData, CompleteTodoItemResponses, ConnectMcpServerResponses, ConsumeGateResponses, CreateArtifactTicketData, CreateArtifactTicketResponses, CreateArtifactUploadData, CreateArtifactUploadResponses, CreateAutomationData, CreateAutomationResponses, CreateBudgetOverrideData, CreateBudgetOverrideResponses, CreateCloudClusterData, CreateCloudClusterResponses, CreateCloudProfileData, CreateCloudProfileResponses, CreateCloudSessionData, CreateCloudSessionResponses, CreateEnvironmentVariantData, CreateEnvironmentVariantResponses, CreateGroupData, CreateGroupResponses, CreateInvitationLinkData, CreateInvitationLinkResponses, CreateLaunchData, CreateLaunchResponses, CreateMcpArgumentPolicyData, CreateMcpArgumentPolicyResponses, CreateMcpServerData, CreateMcpServerResponses, CreateMemoryData, CreateMemoryResponses, CreateMyEnvironmentVariantData, CreateMyEnvironmentVariantResponses, CreateMyMcpServerData, CreateMyMcpServerResponses, CreateOrgData, CreateOrgResponses, CreateRuleData, CreateRuleResponses, CreateSecretData, CreateSecretResponses, CreateServiceKeyData, CreateServiceKeyResponses, CreateSessionTodoData, CreateSessionTodoResponses, CreateSignInLinkResponses, CreateTokenData, CreateTokenResponses, CreateWaitData, CreateWaitResponses, CreateWebhookData, CreateWebhookResponses, CreateWorkflowData, CreateWorkflowResponses, DeclineCloudTransferResponses, DeleteArtifactResponses, DeleteArtifactStorageResponses, DeleteAutomationResponses, DeleteDeviceResponses, DeleteEnvironmentVariantResponses, DeleteGroupResponses, DeleteMcpArgumentPolicyResponses, DeleteMcpServerResponses, DeleteMyEnvironmentVariantResponses, DeleteMyMcpServerResponses, DeleteOrgData, DeleteOrgResponses, DeletePushDeviceResponses, DeleteRuleResponses, DeleteRunnerResponses, DeleteSecretResponses, DeleteServiceKeyResponses, DeleteWebhookResponses, DeleteWorkflowResponses, DeliverRunData, DeliverRunResponses, DeliverWorkflowSessionData, DeliverWorkflowSessionResponses, DisableAutomationResponses, DisconnectMcpServerResponses, DismissMemoryReviewResponses, DownloadHookResponses, DownloadRunnerHookData, DownloadRunnerHookResponses, DownloadRunnerSkillData, DownloadRunnerSkillResponses, DownloadSkillResponses, EnableAutomationResponses, EndLaunchResponses, EndSessionData, EndSessionResponses, EnrollSharedAccountData, EnrollSharedAccountResponses, ExchangeSignInLinkData, ExchangeSignInLinkResponses, ExcludeEnvironmentVariableResponses, FetchRunnerEnvironmentData, FetchRunnerEnvironmentResponses, FetchRunnerGithubTokenData, FetchRunnerGithubTokenResponses, FetchRunnerHooksData, FetchRunnerHooksResponses, FetchRunnerSkillsData, FetchRunnerSkillsResponses, FetchRunnerVariablesData, FetchRunnerVariablesResponses, ForgetMemoryResponses, GetAnalysisStateResponses, GetApiPricesResponses, GetApprovalQueueResponses, GetApprovalResponses, GetApprovalViewResponses, GetApproversGraphResponses, GetArtifactFileResponses, GetArtifactPolicyResponses, GetArtifactResponses, GetArtifactSettingsResponses, GetArtifactStorageResponses, GetArtifactUsageResponses, GetAutomationResponses, GetBillingResponses, GetCapacityResponses, GetCloudFilePolicyResponses, GetCloudInputResponses, GetCloudRuntimeResponses, GetCloudSessionResponses, GetCloudSettingsResponses, GetCloudTransferResponses, GetCompilerSettingsResponses, GetCurrentDirectiveResponses, GetCurrentPackageResponses, GetDeviceLoginResponses, GetDiscordLinkResponses, GetEnvironmentResponses, GetForecastsResponses, GetGateCatalogResponses, GetGatePolicyResponses, GetGateResponses, GetGithubAppConfigurationResponses, GetGithubAppResponses, GetGithubLinkResponses, GetGovernanceConfirmationResponses, GetGroupResponses, GetHookDeliveryResponses, GetInferenceQueueResponses, GetInferenceSettingsResponses, GetInstanceResponses, GetInstanceSettingsResponses, GetLaunchLimitsResponses, GetMcpSettingsResponses, GetMcpUsageResponses, GetMemberCapacityResponses, GetMemberGithubLinkResponses, GetMemberHookDeliveryResponses, GetMemberPolicyResponses, GetMemberSkillDeliveryResponses, GetMemoryCurationResponses, GetMeResponses, GetModelPolicyResponses, GetMyAccountResponses, GetMyBudgetResponses, GetNotificationPreferencesResponses, GetNotificationSettingsResponses, GetOrgMemberResponses, GetOrgResponses, GetPacingSettingsResponses, GetPackageResponses, GetPackageStatusResponses, GetPoolSizeResponses, GetReceiptBundleResponses, GetReceiptResponses, GetReplayResponses, GetRuleResponses, GetRunResponses, GetSessionDirectiveData, GetSessionDirectiveResponses, GetSessionResponses, GetSessionTodoResponses, GetSignedGatePolicyResponses, GetSkillDeliveryResponses, GetSlackLinkResponses, GetSpendingResponses, GetUsageResponses, GetUsageReviewResponses, GetUsageSummaryResponses, GetWaitResponses, GetWebhookResponses, GetWorkflowResponses, GetWorkflowSettingsResponses, GithubWebhookResponses, GrantSignUpData, GrantSignUpResponses, HandOverSharedAccountResponses, HealthResponses, HostCloudSessionResponses, ImportTeamCodeData, ImportTeamCodeResponses, IncludeEnvironmentVariableResponses, InferenceChatCompletionsResponses, InferenceMessagesResponses, InferenceModelsResponses, InferenceResponsesResponses, InterruptCloudSessionResponses, InviteOrgMembersData, InviteOrgMembersResponses, IssueCloudTerminalTicketResponses, IssueRunnerInferenceData, IssueRunnerInferenceResponses, LauncherLoginData, LauncherLoginResponses, LeaveOrgResponses, LinkDiscordResponses, LinkSignInProviderResponses, LinkSlackResponses, LinkTodoItemData, LinkTodoItemResponses, ListActivityResponses, ListApprovalsResponses, ListArtifactMembersResponses, ListArtifactsResponses, ListArtifactVersionsResponses, ListAuditResponses, ListAuthSessionsResponses, ListAutomationRunsResponses, ListAutomationsResponses, ListBillingInvoicesResponses, ListBudgetOverridesResponses, ListBudgetsResponses, ListChecksResponses, ListCloudClustersResponses, ListCloudEventsResponses, ListCloudInputsResponses, ListCloudProfilesResponses, ListCloudSessionsResponses, ListCloudSubagentsResponses, ListCloudTransferRecipientsResponses, ListCloudTransfersResponses, ListDecisionsResponses, ListDeviceFoldersResponses, ListDevicesResponses, ListEnvironmentAssignmentsResponses, ListEnvironmentVariantsResponses, ListGithubLinksResponses, ListGroupsResponses, ListHookAssignmentsResponses, ListHooksResponses, ListHookVersionsResponses, ListInstanceAdminsResponses, ListInstanceKeysResponses, ListInstanceSettingsResponses, ListInvitationsResponses, ListMcpArgumentPoliciesResponses, ListMcpAssignmentsResponses, ListMcpCallsResponses, ListMcpConnectionsResponses, ListMcpHostedProcessesResponses, ListMcpServersResponses, ListMemberDevicesResponses, ListMemberSkillInstallationsResponses, ListMemoryProposalsResponses, ListMemoryResponses, ListMemoryReviewsResponses, ListMyAuditResponses, ListMyEnvironmentVariantsResponses, ListMyMcpServersResponses, ListMyOrganizationsResponses, ListMySkillInstallationsResponses, ListMySkillsResponses, ListMySkillVersionsResponses, ListNotificationsResponses, ListOrgMembersResponses, ListOrgsResponses, ListPackageAuditResponses, ListPackagesResponses, ListPendingUsageResponses, ListPersonalEnvironmentVariantsResponses, ListPoolBudgetsResponses, ListPushDevicesResponses, ListReceiptKeysResponses, ListReceiptsResponses, ListReposResponses, ListResumableSessionsResponses, ListRulesResponses, ListRunnersResponses, ListRunsResponses, ListSecretsResponses, ListServiceKeysResponses, ListSessionsResponses, ListSharedAccountsResponses, ListSignInMethodsResponses, ListSkillAssignmentsResponses, ListSkillsResponses, ListSkillVersionsResponses, ListSupersededMemoryResponses, ListTeamsResponses, ListTodoStopHooksResponses, ListTokenScopesResponses, ListTokensResponses, ListUsageEventsResponses, ListUsageReconciliationsResponses, ListWaitsResponses, ListWebhookDeliveriesResponses, ListWebhooksResponses, ListWorkflowRunsResponses, ListWorkflowsResponses, LoadApiPriceDefaultsResponses, LogoutEverywhereResponses, LogoutResponses, MakeSharedAccountAccessOnlyResponses, McpOAuthClientMetadataResponses, MobileTokenData, MobileTokenResponses, NoteTodoItemData, NoteTodoItemResponses, OauthLoginCallbackResponses, OpenBillingPortalResponses, OpenRunnerLaunchData, OpenRunnerLaunchResponses, PauseCloudSessionResponses, PauseGroupMemberData, PauseGroupMemberResponses, PendingWorkflowSessionResponses, PinHookData, PinHookResponses, PinMySkillData, PinMySkillResponses, PinSkillData, PinSkillResponses, PollDeviceDaemonData, PollDeviceDaemonResponses, PollDeviceLoginData, PollDeviceLoginResponses, PollGithubDeviceLinkResponses, PreviewDirectiveResponses, PreviewInvitationData, PreviewInvitationResponses, PreviewPackageData, PreviewPackageResponses, PromoteEnvironmentVariantResponses, PromoteMcpServerResponses, PromoteSkillResponses, PublishArtifactData, PublishArtifactResponses, PublishArtifactVersionData, PublishArtifactVersionResponses, PublishDeviceFoldersData, PublishDeviceFoldersResponses, PublishHookVersionData, PublishHookVersionResponses, PublishMySkillVersionData, PublishMySkillVersionResponses, PublishSkillVersionData, PublishSkillVersionResponses, PutArtifactUploadChunkResponses, PutMcpSettingsData, PutMcpSettingsResponses, ReadHookVersionResponses, ReadMemoryResponses, ReadTodoContextResponses, ReceiveDiscordInteractionResponses, ReceiveSlackInteractionResponses, ReceiveStripeWebhookAliasData, ReceiveStripeWebhookAliasResponses, ReceiveStripeWebhookData, ReceiveStripeWebhookResponses, ReceiveWaitEventData, ReceiveWaitEventResponses, ReconcileUsageData, ReconcileUsageResponses, RecordTodoHookErrorData, RecordTodoHookErrorResponses, RecordUsageEventsData, RecordUsageEventsResponses, RefuseDaemonOrderData, RefuseDaemonOrderResponses, RegisterPushDeviceData, RegisterPushDeviceResponses, RegisterRunnerData, RegisterRunnerResponses, RejectMemoryProposalResponses, RelayMcpResponses, ReleaseGateResponses, RemoveGroupMemberResponses, RemoveInstanceAdminResponses, RemoveOrgMemberResponses, RemoveSharedAccountResponses, RenameDeviceData, RenameDeviceResponses, RenameOrgData, RenameOrgResponses, ReopenSessionResponses, ReportCheckData, ReportCheckResponses, ReportHooksMissingData, ReportHooksMissingResponses, ReportLocalGateDenialData, ReportLocalGateDenialResponses, ReportRunnerCheckData, ReportRunnerCheckResponses, ReportRunnerPreparationData, ReportRunnerPreparationResponses, ReportSeenData, ReportSeenResponses, ReportSessionActivityData, ReportSessionActivityResponses, ReportSkillInstallationsData, ReportSkillInstallationsResponses, RequestSignInEmailData, RequestSignInEmailResponses, RequestTodoDropData, RequestTodoDropResponses, ReserveGateResponses, ResetTodoData, ResetTodoResponses, RestartAnalysisResponses, RestartMcpHostedProcessData, RestartMcpHostedProcessResponses, RestoreMemoryResponses, RestoreMySkillResponses, RestorePackageResponses, RestoreSkillResponses, ResumeBillingSubscriptionResponses, ResumeCloudSessionResponses, RetireMySkillResponses, RetireSkillResponses, RetireSkillVersionResponses, RevokeAuthSessionResponses, RevokeBudgetOverrideData, RevokeBudgetOverrideResponses, RevokeInvitationResponses, RevokePackageData, RevokePackageResponses, RevokeTokenResponses, RotateAutomationSecretResponses, RotateSecretData, RotateSecretResponses, RotateTokenResponses, RotateWebhookSecretResponses, RunnerHeartbeatData, RunnerHeartbeatResponses, SaveArtifactSettingsData, SaveArtifactSettingsResponses, SaveArtifactStorageData, SaveArtifactStorageResponses, SaveAutomationData, SaveAutomationResponses, SaveCloudRuntimeData, SaveCloudRuntimeResponses, SaveCloudSettingsData, SaveCloudSettingsResponses, SaveCompilerSettingsData, SaveCompilerSettingsResponses, SaveGithubAppConfigurationData, SaveGithubAppConfigurationResponses, SaveInstanceSettingsData, SaveInstanceSettingsResponses, SaveMcpServerData, SaveMcpServerResponses, SaveMyMcpServerData, SaveMyMcpServerResponses, SavePoolBudgetData, SavePoolBudgetResponses, SaveWorkflowData, SaveWorkflowResponses, SaveWorkflowSettingsData, SaveWorkflowSettingsResponses, SearchMemoryResponses, SendCloudMessageData, SendCloudMessageResponses, SendNotificationData, SendNotificationResponses, SendTestPushResponses, SessionAliveResponses, SetApiPricesData, SetApiPricesResponses, SetBudgetData, SetBudgetResponses, SetCloudPermissionBypassData, SetCloudPermissionBypassResponses, SetCloudSessionEffortData, SetCloudSessionEffortResponses, SetCloudSessionGithubAccessData, SetCloudSessionGithubAccessResponses, SetCloudSessionModelData, SetCloudSessionModelResponses, SetGatePolicyData, SetGatePolicyResponses, SetHookAssignmentData, SetHookAssignmentResponses, SetHookAudienceData, SetHookAudienceResponses, SetInferenceSettingsData, SetInferenceSettingsResponses, SetLaunchLimitsData, SetLaunchLimitsResponses, SetMemberTodoStopHookData, SetMemberTodoStopHookResponses, SetMemoryCurationData, SetMemoryCurationResponses, SetModelPolicyData, SetModelPolicyResponses, SetNotificationPreferencesData, SetNotificationPreferencesResponses, SetNotificationSettingData, SetNotificationSettingResponses, SetPacingSettingsData, SetPacingSettingsResponses, SetSkillAssignmentData, SetSkillAssignmentResponses, SetSkillAudienceData, SetSkillAudienceResponses, ShareArtifactResponses, SignWorkflowReceiptData, SignWorkflowReceiptResponses, StartAnalysisResponses, StartBillingCheckoutData, StartBillingCheckoutResponses, StartDeviceLoginData, StartDeviceLoginResponses, StartGithubAppManifestResponses, StartGithubDeviceLinkResponses, StartReplayResponses, StartSessionData, StartSessionResponses, StartTodoItemData, StartTodoItemResponses, StartWorkflowRunData, StartWorkflowRunResponses, StopCloudSessionResponses, StopCloudTaskData, StopCloudTaskResponses, StopDeviceDaemonResponses, StopTodoSessionData, StopTodoSessionResponses, StreamCloudSessionResponses, StreamEventsResponses, StreamUsageResponses, TestArtifactStorageResponses, TestAutomationData, TestAutomationResponses, TestWebhookResponses, TransferCloudSessionData, TransferCloudSessionResponses, TransferOrgData, TransferOrgResponses, TriggerAutomationData, TriggerAutomationResponses, TriggerAutomationVersionData, TriggerAutomationVersionResponses, UnassignEnvironmentVariantResponses, UnassignMcpServerResponses, UnlinkDiscordResponses, UnlinkGithubResponses, UnlinkMemberGithubResponses, UnlinkSlackResponses, UnlockMobileAppData, UnlockMobileAppResponses, UnpinHookResponses, UnpinMySkillResponses, UnpinSkillResponses, UnshareArtifactResponses, UpdateArtifactData, UpdateArtifactResponses, UpdateCloudClusterData, UpdateCloudClusterResponses, UpdateCloudProfileData, UpdateCloudProfileResponses, UpdateEnvironmentVariantData, UpdateEnvironmentVariantResponses, UpdateGroupData, UpdateGroupResponses, UpdateMemberPolicyData, UpdateMemberPolicyResponses, UpdateMemoryData, UpdateMemoryResponses, UpdateMyEnvironmentVariantData, UpdateMyEnvironmentVariantResponses, UpdateOrgMemberData, UpdateOrgMemberResponses, UpdateRuleData, UpdateRuleResponses, UpdateSharedAccountData, UpdateSharedAccountResponses, UpdateWebhookData, UpdateWebhookResponses, UploadCloudFileResponses, VerifyReceiptResponses, VerifySignInEmailData, VerifySignInEmailResponses, WaitsMcpData, WaitsMcpResponses, WakeWaitsData, WakeWaitsResponses, WorkflowsMcpData, WorkflowsMcpResponses } from './types.gen';
 
 export type RequestHandlerOptions = RequestHandlerOptions2 & {
     baseUrl?: ClientOptions['baseUrl'];
@@ -743,6 +743,33 @@ export function handleAttachCloudTerminal(response?: HandleAttachCloudTerminalRe
         const body = response?.body;
         if (body !== undefined) {
             return new HttpResponse(body, { status: response?.status });
+        }
+        if (options?.responseFallback === 'passthrough') {
+            return;
+        }
+        return new Response('Not Implemented', {
+            status: 501,
+            statusText: 'Not Implemented'
+        });
+    }, options);
+}
+
+export type HandleMcpOAuthClientMetadataResponse = {
+    body: McpOAuthClientMetadataResponses[200];
+    status?: 200;
+};
+
+/**
+ * Handler for the `GET /api/v1/mcp/oauth/client.json` operation.
+ */
+export function handleMcpOAuthClientMetadata(response?: HandleMcpOAuthClientMetadataResponse | HttpResponseResolver<never, never>, options?: RequestHandlerOptions): HttpHandler {
+    return http.get<never, never>(`${options?.baseUrl ?? '*'}/api/v1/mcp/oauth/client.json`, info => {
+        if (typeof response === 'function') {
+            return response(info);
+        }
+        const body = response?.body;
+        if (body !== undefined) {
+            return HttpResponse.json(body, { status: response?.status ?? 200 });
         }
         if (options?.responseFallback === 'passthrough') {
             return;
@@ -4756,6 +4783,68 @@ export function handleDeleteMcpArgumentPolicy(response?: HandleDeleteMcpArgument
     }, options);
 }
 
+export type HandleDisconnectMcpServerResponse = {
+    body: DisconnectMcpServerResponses[204];
+    status?: 204;
+};
+
+/**
+ * Handler for the `DELETE /api/v1/mcp/servers/{name}/connection` operation.
+ */
+export function handleDisconnectMcpServer(response?: HandleDisconnectMcpServerResponse | HttpResponseResolver<{
+    name: string;
+}, never>, options?: RequestHandlerOptions): HttpHandler {
+    return http.delete<{
+        name: string;
+    }, never>(`${options?.baseUrl ?? '*'}/api/v1/mcp/servers/:name/connection`, info => {
+        if (typeof response === 'function') {
+            return response(info);
+        }
+        const body = response?.body;
+        if (body !== undefined) {
+            return new HttpResponse(body, { status: response?.status ?? 204 });
+        }
+        if (options?.responseFallback === 'passthrough') {
+            return;
+        }
+        return new Response('Not Implemented', {
+            status: 501,
+            statusText: 'Not Implemented'
+        });
+    }, options);
+}
+
+export type HandleConnectMcpServerResponse = {
+    body: ConnectMcpServerResponses[200];
+    status?: 200;
+};
+
+/**
+ * Handler for the `POST /api/v1/mcp/servers/{name}/connection` operation.
+ */
+export function handleConnectMcpServer(response?: HandleConnectMcpServerResponse | HttpResponseResolver<{
+    name: string;
+}, never>, options?: RequestHandlerOptions): HttpHandler {
+    return http.post<{
+        name: string;
+    }, never>(`${options?.baseUrl ?? '*'}/api/v1/mcp/servers/:name/connection`, info => {
+        if (typeof response === 'function') {
+            return response(info);
+        }
+        const body = response?.body;
+        if (body !== undefined) {
+            return HttpResponse.json(body, { status: response?.status ?? 200 });
+        }
+        if (options?.responseFallback === 'passthrough') {
+            return;
+        }
+        return new Response('Not Implemented', {
+            status: 501,
+            statusText: 'Not Implemented'
+        });
+    }, options);
+}
+
 export type HandleGetMcpSettingsResponse = {
     body: GetMcpSettingsResponses[200];
     status?: 200;
@@ -4918,6 +5007,33 @@ export function handleRestartMcpHostedProcess(response?: HandleRestartMcpHostedP
     }, options);
 }
 
+export type HandleListMcpConnectionsResponse = {
+    body: ListMcpConnectionsResponses[200];
+    status?: 200;
+};
+
+/**
+ * Handler for the `GET /api/v1/mcp/connections` operation.
+ */
+export function handleListMcpConnections(response?: HandleListMcpConnectionsResponse | HttpResponseResolver<never, never>, options?: RequestHandlerOptions): HttpHandler {
+    return http.get<never, never>(`${options?.baseUrl ?? '*'}/api/v1/mcp/connections`, info => {
+        if (typeof response === 'function') {
+            return response(info);
+        }
+        const body = response?.body;
+        if (body !== undefined) {
+            return HttpResponse.json(body, { status: response?.status ?? 200 });
+        }
+        if (options?.responseFallback === 'passthrough') {
+            return;
+        }
+        return new Response('Not Implemented', {
+            status: 501,
+            statusText: 'Not Implemented'
+        });
+    }, options);
+}
+
 export type HandleListMyMcpServersResponse = {
     body: ListMyMcpServersResponses[200];
     status?: 200;
@@ -5023,6 +5139,33 @@ export function handleSaveMyMcpServer(response?: HandleSaveMyMcpServerResponse |
         const body = response?.body;
         if (body !== undefined) {
             return HttpResponse.json(body, { status: response?.status ?? 200 });
+        }
+        if (options?.responseFallback === 'passthrough') {
+            return;
+        }
+        return new Response('Not Implemented', {
+            status: 501,
+            statusText: 'Not Implemented'
+        });
+    }, options);
+}
+
+export type HandleMcpOAuthCallbackResponse = {
+    body: DefaultBodyType;
+    status?: number;
+};
+
+/**
+ * Handler for the `GET /api/v1/mcp/oauth/callback` operation.
+ */
+export function handleMcpOAuthCallback(response?: HandleMcpOAuthCallbackResponse | HttpResponseResolver<never, never>, options?: RequestHandlerOptions): HttpHandler {
+    return http.get<never, never>(`${options?.baseUrl ?? '*'}/api/v1/mcp/oauth/callback`, info => {
+        if (typeof response === 'function') {
+            return response(info);
+        }
+        const body = response?.body;
+        if (body !== undefined) {
+            return new HttpResponse(body, { status: response?.status });
         }
         if (options?.responseFallback === 'passthrough') {
             return;
@@ -14279,6 +14422,10 @@ export type MswHandlerFactories = {
      */
     attachCloudTerminal: typeof handleAttachCloudTerminal;
     /**
+     * Handler for the `GET /api/v1/mcp/oauth/client.json` operation.
+     */
+    mcpOAuthClientMetadata: typeof handleMcpOAuthClientMetadata;
+    /**
      * Handler for the `GET /api/v1/inference/v1/models` operation.
      */
     inferenceModels: typeof handleInferenceModels;
@@ -14827,6 +14974,14 @@ export type MswHandlerFactories = {
      */
     deleteMcpArgumentPolicy: typeof handleDeleteMcpArgumentPolicy;
     /**
+     * Handler for the `DELETE /api/v1/mcp/servers/{name}/connection` operation.
+     */
+    disconnectMcpServer: typeof handleDisconnectMcpServer;
+    /**
+     * Handler for the `POST /api/v1/mcp/servers/{name}/connection` operation.
+     */
+    connectMcpServer: typeof handleConnectMcpServer;
+    /**
      * Handler for the `GET /api/v1/mcp/settings` operation.
      */
     getMcpSettings: typeof handleGetMcpSettings;
@@ -14851,6 +15006,10 @@ export type MswHandlerFactories = {
      */
     restartMcpHostedProcess: typeof handleRestartMcpHostedProcess;
     /**
+     * Handler for the `GET /api/v1/mcp/connections` operation.
+     */
+    listMcpConnections: typeof handleListMcpConnections;
+    /**
      * Handler for the `GET /api/v1/me/mcp/servers` operation.
      */
     listMyMcpServers: typeof handleListMyMcpServers;
@@ -14866,6 +15025,10 @@ export type MswHandlerFactories = {
      * Handler for the `PUT /api/v1/me/mcp/servers/{name}` operation.
      */
     saveMyMcpServer: typeof handleSaveMyMcpServer;
+    /**
+     * Handler for the `GET /api/v1/mcp/oauth/callback` operation.
+     */
+    mcpOAuthCallback: typeof handleMcpOAuthCallback;
     /**
      * Handler for the `DELETE /api/v1/mcp/{server}` operation.
      */
@@ -16162,6 +16325,7 @@ export function createMswHandlers(config: RequestHandlerOptions = {}): CreateMsw
         fetchRunnerHooks: wrap(handleFetchRunnerHooks),
         downloadRunnerHook: wrap(handleDownloadRunnerHook),
         attachCloudTerminal: wrap(handleAttachCloudTerminal),
+        mcpOAuthClientMetadata: wrap(handleMcpOAuthClientMetadata),
         inferenceModels: wrap(handleInferenceModels),
         receiveStripeWebhookAlias: wrap(handleReceiveStripeWebhookAlias),
         runnerHeartbeat: wrap(handleRunnerHeartbeat),
@@ -16299,16 +16463,20 @@ export function createMswHandlers(config: RequestHandlerOptions = {}): CreateMsw
         listMcpArgumentPolicies: wrap(handleListMcpArgumentPolicies),
         createMcpArgumentPolicy: wrap(handleCreateMcpArgumentPolicy),
         deleteMcpArgumentPolicy: wrap(handleDeleteMcpArgumentPolicy),
+        disconnectMcpServer: wrap(handleDisconnectMcpServer),
+        connectMcpServer: wrap(handleConnectMcpServer),
         getMcpSettings: wrap(handleGetMcpSettings),
         putMcpSettings: wrap(handlePutMcpSettings),
         listMcpCalls: wrap(handleListMcpCalls),
         getMcpUsage: wrap(handleGetMcpUsage),
         listMcpHostedProcesses: wrap(handleListMcpHostedProcesses),
         restartMcpHostedProcess: wrap(handleRestartMcpHostedProcess),
+        listMcpConnections: wrap(handleListMcpConnections),
         listMyMcpServers: wrap(handleListMyMcpServers),
         createMyMcpServer: wrap(handleCreateMyMcpServer),
         deleteMyMcpServer: wrap(handleDeleteMyMcpServer),
         saveMyMcpServer: wrap(handleSaveMyMcpServer),
+        mcpOAuthCallback: wrap(handleMcpOAuthCallback),
         relayMcpSession: wrap(handleRelayMcpSession),
         relayMcpStream: wrap(handleRelayMcpStream),
         relayMcp: wrap(handleRelayMcp),
@@ -16675,6 +16843,8 @@ export function createMswHandlers(config: RequestHandlerOptions = {}): CreateMsw
             invoke(pick.listMcpAssignments, overrides.listMcpAssignments),
             invoke(pick.listMcpArgumentPolicies, overrides.listMcpArgumentPolicies),
             invoke(pick.createMcpArgumentPolicy, overrides.createMcpArgumentPolicy),
+            invoke(pick.disconnectMcpServer, overrides.disconnectMcpServer),
+            invoke(pick.connectMcpServer, overrides.connectMcpServer),
             invoke(pick.bulkAssignEnvironmentVariant, overrides.bulkAssignEnvironmentVariant),
             invoke(pick.promoteEnvironmentVariant, overrides.promoteEnvironmentVariant),
             invoke(pick.reconcileUsage, overrides.reconcileUsage),
@@ -16743,6 +16913,7 @@ export function createMswHandlers(config: RequestHandlerOptions = {}): CreateMsw
             invoke(pick.attachRunnerTerminal, overrides.attachRunnerTerminal),
             invoke(pick.fetchRunnerSkills, overrides.fetchRunnerSkills),
             invoke(pick.fetchRunnerHooks, overrides.fetchRunnerHooks),
+            invoke(pick.mcpOAuthClientMetadata, overrides.mcpOAuthClientMetadata),
             invoke(pick.inferenceModels, overrides.inferenceModels),
             invoke(pick.receiveStripeWebhookAlias, overrides.receiveStripeWebhookAlias),
             invoke(pick.getMyAccount, overrides.getMyAccount),
@@ -16756,6 +16927,7 @@ export function createMswHandlers(config: RequestHandlerOptions = {}): CreateMsw
             invoke(pick.restartMcpHostedProcess, overrides.restartMcpHostedProcess),
             invoke(pick.listMyMcpServers, overrides.listMyMcpServers),
             invoke(pick.createMyMcpServer, overrides.createMyMcpServer),
+            invoke(pick.mcpOAuthCallback, overrides.mcpOAuthCallback),
             invoke(pick.listPersonalEnvironmentVariants, overrides.listPersonalEnvironmentVariants),
             invoke(pick.listMyEnvironmentVariants, overrides.listMyEnvironmentVariants),
             invoke(pick.createMyEnvironmentVariant, overrides.createMyEnvironmentVariant),
@@ -16929,6 +17101,7 @@ export function createMswHandlers(config: RequestHandlerOptions = {}): CreateMsw
             invoke(pick.listMcpCalls, overrides.listMcpCalls),
             invoke(pick.getMcpUsage, overrides.getMcpUsage),
             invoke(pick.listMcpHostedProcesses, overrides.listMcpHostedProcesses),
+            invoke(pick.listMcpConnections, overrides.listMcpConnections),
             invoke(pick.listEnvironmentVariants, overrides.listEnvironmentVariants),
             invoke(pick.createEnvironmentVariant, overrides.createEnvironmentVariant),
             invoke(pick.listEnvironmentAssignments, overrides.listEnvironmentAssignments),

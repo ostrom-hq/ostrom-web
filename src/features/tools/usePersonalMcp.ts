@@ -7,7 +7,7 @@ import {
   listMyMcpServersQueryKey,
   saveMyMcpServerMutation,
 } from '@gen/api/@tanstack/react-query.gen';
-import type { McpServerDto } from '@gen/api/types.gen';
+import type { McpOAuthDto, McpServerDto } from '@gen/api/types.gen';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useCallback } from 'react';
 import { failureOf } from '@/shared/api/failureOf';
@@ -68,10 +68,22 @@ export function usePersonalMcpChange(): McpChangeViewModel {
     },
     [dropMutate, resetCreate, resetSave],
   );
+  const changeClientSecret = useCallback(
+    (server: McpServerDto, oauth: McpOAuthDto, secret: string) => {
+      resetCreate();
+      resetDrop();
+      saveMutate({
+        path: { name: server.name },
+        body: { ...server, oauth: { ...oauth, clientSecret: secret } },
+      });
+    },
+    [saveMutate, resetCreate, resetDrop],
+  );
   return {
     add,
     toggle,
     remove,
+    changeClientSecret,
     pending: create.isPending
       ? true
       : save.isPending

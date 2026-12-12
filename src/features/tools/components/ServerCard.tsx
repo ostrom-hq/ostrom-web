@@ -1,12 +1,14 @@
 // SPDX-License-Identifier: Apache-2.0
-import type { McpServerDto } from '@gen/api/types.gen';
+import type { McpOAuthDto, McpServerDto } from '@gen/api/types.gen';
 import { type ReactElement, type ReactNode, useId } from 'react';
 import { useTranslation } from '@/shared/i18n/useTranslation';
 import { Badge } from '@/shared/ui/Badge';
 import { Button } from '@/shared/ui/Button';
 import { ConfirmButton } from '@/shared/ui/ConfirmButton';
 import { isTransport } from '../model';
+import { ConnectionLine } from './ConnectionState';
 import { HostedState } from './HostedState';
+import { OAuthSummary } from './OAuthSummary';
 
 export interface ServerCardProps {
   readonly server: McpServerDto;
@@ -15,7 +17,16 @@ export interface ServerCardProps {
   readonly missing: readonly string[];
   readonly busy: boolean;
   /** Present when the viewer manages the servers. */
-  readonly actions: { readonly toggle: () => void; readonly remove: () => void } | undefined;
+  readonly actions:
+    | {
+        readonly toggle: () => void;
+        readonly remove: () => void;
+        /** Another secret holds the OAuth client secret: the one part of the OAuth setup that changes. */
+        readonly changeClientSecret: (oauth: McpOAuthDto, secret: string) => void;
+      }
+    | undefined;
+  /** The organization's secrets, to pick an OAuth client secret from. */
+  readonly secretNames?: readonly string[];
   /** Who may use it and its argument policies, for the people who manage them. */
   readonly children?: ReactNode;
 }
@@ -26,11 +37,13 @@ export function ServerCard({
   missing,
   busy,
   actions,
+  secretNames = [],
   children,
 }: ServerCardProps): ReactElement {
   const { t } = useTranslation();
   const headingId = useId();
   const tools = server.tools ?? [];
+  const oauth = server.oauth ?? undefined;
   return (
     <article className="o-card o-stack tl-card" aria-labelledby={headingId}>
       <div className="o-inline">
@@ -60,6 +73,21 @@ export function ServerCard({
           .filter((part) => part !== undefined)
           .join(' · ')}
       </p>
+      {oauth === undefined ? null : (
+        <OAuthSummary
+          oauth={oauth}
+          secretNames={secretNames}
+          busy={busy}
+          onSecret={
+            actions === undefined
+              ? undefined
+              : (secret) => {
+                  actions.changeClientSecret(oauth, secret);
+                }
+          }
+        />
+      )}
+      <ConnectionLine state={server.connection ?? server.authorization} />
       {missing.length === 0 ? null : (
         <p className="tl-missing">
           {t('tools.mcp.missing', { list: missing.join(', '), count: missing.length })}

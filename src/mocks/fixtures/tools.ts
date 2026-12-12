@@ -3,6 +3,7 @@ import type {
   ArgumentPolicyResponse,
   McpAssignmentResponse,
   McpCallDto,
+  McpConnectionDto,
   McpServerDto,
   SecretResponse,
 } from '@gen/api/types.gen';
@@ -26,6 +27,56 @@ const servers: McpServerDto[] = [
     enabled: false,
     scope: 'per-member',
   },
+  // OAuth (mcp.oauth.v1): each member signs in to Figma; a service account reads the ledger for everyone.
+  {
+    name: 'figma',
+    url: 'https://mcp.figma.com/mcp',
+    transport: 'http',
+    enabled: true,
+    scope: 'per-member',
+    oauth: { grant: 'authorization_code', scope: 'read' },
+    authorization: 'needs_authorization',
+  },
+  {
+    name: 'ledger',
+    url: 'https://mcp.ledger.example.test/mcp',
+    transport: 'http',
+    enabled: true,
+    scope: 'shared',
+    oauth: {
+      grant: 'client_credentials',
+      clientId: 'ostrom-ledger',
+      clientSecret: 'LEDGER_CLIENT_SECRET',
+      scope: 'ledger.read',
+      tokenEndpoint: 'https://auth.ledger.example.test/token',
+      clientAuth: 'client_secret_basic',
+    },
+    connection: 'connected',
+  },
+];
+
+const connections: McpConnectionDto[] = [
+  {
+    server: 'figma',
+    grant: 'authorization_code',
+    account: 'member',
+    personal: false,
+    manageable: true,
+    assigned: true,
+    state: 'needs_authorization',
+  },
+  {
+    server: 'ledger',
+    grant: 'client_credentials',
+    account: 'service',
+    personal: false,
+    manageable: true,
+    assigned: true,
+    state: 'connected',
+    scope: 'ledger.read',
+    connectedAt: '2026-10-28T08:00:00.000Z',
+    expiresAt: '2026-10-28T09:00:00.000Z',
+  },
 ];
 
 const secrets: SecretResponse[] = [
@@ -36,6 +87,14 @@ const secrets: SecretResponse[] = [
     updatedAt: '2026-10-27T14:30:00.000Z',
     updatedBy: 'maya',
     version: 3,
+  },
+  {
+    name: 'LEDGER_CLIENT_SECRET',
+    scope: 'org',
+    createdAt: '2026-10-24T08:00:00.000Z',
+    updatedAt: '2026-10-24T08:00:00.000Z',
+    updatedBy: 'lena',
+    version: 1,
   },
   {
     name: 'ANTHROPIC_API_KEY',
@@ -93,6 +152,11 @@ const calls: McpCallDto[] = [
 
 export function initialMcpServers(): McpServerDto[] {
   return structuredClone(servers);
+}
+
+/** The caller's OAuth servers as the connections page lists them. */
+export function initialMcpConnections(): McpConnectionDto[] {
+  return structuredClone(connections);
 }
 
 export function initialSecrets(): SecretResponse[] {

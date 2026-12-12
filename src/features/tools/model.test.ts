@@ -5,10 +5,16 @@ import {
   agentToolName,
   type AssignmentDraft,
   checkAssignment,
+  checkOAuth,
   checkPolicy,
   checkServer,
   EVERYONE,
+  isClientAuth,
   isConditionOperator,
+  isOAuthGrant,
+  isScope,
+  NO_OAUTH,
+  type OAuthDraft,
   isHttpsUrl,
   isPolicyEffect,
   isToolName,
@@ -248,5 +254,141 @@ describe('the hosted process states', () => {
       formatMemory(1536 * 1024 * 1024),
       formatMemory(1073000000),
     ]).toEqual(['96 MiB', '1.5 GiB', '1023 MiB']);
+  });
+});
+
+describe('checkOAuth', () => {
+  const base: OAuthDraft = { ...NO_OAUTH, grant: 'authorization_code' };
+
+  it('sends nothing without a grant', () => {
+    expect(checkOAuth(NO_OAUTH, true)).toEqual({ oauth: undefined });
+  });
+
+  it('refuses a credential next to OAuth', () => {
+    expect(checkOAuth(base, true)).toEqual({ problem: 'oauthCredential' });
+  });
+
+  it('builds a sign-in with only what was typed, trimmed', () => {
+    expect(checkOAuth(base, false)).toEqual({ oauth: { grant: 'authorization_code' } });
+    expect(
+      checkOAuth(
+        {
+          ...base,
+          clientId: ' abc ',
+          clientSecret: ' APP_SECRET ',
+          scope: ' read write ',
+          clientAuth: 'client_secret_post',
+          tokenEndpoint: 'https://ignored.dev/token',
+        },
+        false,
+      ),
+    ).toEqual({
+      oauth: {
+        grant: 'authorization_code',
+        clientId: 'abc',
+        clientSecret: 'APP_SECRET',
+        scope: 'read write',
+        clientAuth: 'client_secret_post',
+      },
+    });
+  });
+
+  it('says what the relay refuses, in order', () => {
+    expect(checkOAuth({ ...base, clientId: 'a b' }, false)).toEqual({ problem: 'oauthClientId' });
+    expect(checkOAuth({ ...base, scope: 'a  b' }, false)).toEqual({ problem: 'oauthScope' });
+    expect(checkOAuth({ ...base, scope: `a${' b'.repeat(600)}` }, false)).toEqual({ problem: 'oauthScope' });
+    expect(checkOAuth({ ...base, clientId: 'abc', clientSecret: 'lower' }, false)).toEqual({
+      problem: 'oauthSecretName',
+    });
+    expect(checkOAuth({ ...base, clientSecret: 'APP_SECRET' }, false)).toEqual({
+      problem: 'oauthSecretNeedsId',
+    });
+    expect(
+      checkOAuth({ ...base, clientId: 'abc', clientSecret: 'APP_SECRET', clientAuth: 'none' }, false),
+    ).toEqual({
+      problem: 'oauthAuthNone',
+    });
+    expect(checkOAuth({ ...base, clientAuth: 'client_secret_basic' }, false)).toEqual({
+      problem: 'oauthAuthNeedsSecret',
+    });
+    expect(checkOAuth({ ...base, clientAuth: 'none' }, false)).toEqual({
+      oauth: { grant: 'authorization_code', clientAuth: 'none' },
+    });
+  });
+
+  it('asks a service account for a client ID and its secret, and an https token URL', () => {
+    const service: OAuthDraft = { ...NO_OAUTH, grant: 'client_credentials' };
+    expect(checkOAuth(service, false)).toEqual({ problem: 'oauthServiceAccount' });
+    const complete = { ...service, clientId: 'abc', clientSecret: 'APP_SECRET' };
+    expect(checkOAuth(complete, false)).toEqual({
+      oauth: { grant: 'client_credentials', clientId: 'abc', clientSecret: 'APP_SECRET' },
+    });
+    expect(checkOAuth({ ...complete, tokenEndpoint: 'http://a.dev/token' }, false)).toEqual({
+      problem: 'oauthTokenEndpoint',
+    });
+    expect(checkOAuth({ ...complete, tokenEndpoint: 'https://a.dev/to ken' }, false)).toEqual({
+      problem: 'oauthTokenEndpoint',
+    });
+    expect(checkOAuth({ ...complete, tokenEndpoint: ' https://a.dev/token ' }, false)).toEqual({
+      oauth: {
+        grant: 'client_credentials',
+        clientId: 'abc',
+        clientSecret: 'APP_SECRET',
+        tokenEndpoint: 'https://a.dev/token',
+      },
+    });
+  });
+});
+
+describe('checkServer with OAuth', () => {
+  const draft = { name: 'figma', url: 'https://mcp.figma.com/mcp', secrets: '' };
+
+  it('sends the setup, shared for a service account and as chosen for a sign-in', () => {
+    const signIn = { ...NO_OAUTH, grant: 'authorization_code', sharing: 'per-member' } as const;
+    expect(checkServer({ ...draft, oauth: signIn })).toEqual({
+      server: {
+        name: 'figma',
+        url: 'https://mcp.figma.com/mcp',
+        transport: 'http',
+        secretNames: [],
+        enabled: true,
+        scope: 'per-member',
+        oauth: { grant: 'authorization_code' },
+      },
+    });
+    const service = {
+      ...NO_OAUTH,
+      grant: 'client_credentials',
+      sharing: 'per-member',
+      clientId: 'abc',
+      clientSecret: 'APP_SECRET',
+    } as const;
+    expect(checkServer({ ...draft, oauth: service })).toMatchObject({ server: { scope: 'shared' } });
+  });
+
+  it('refuses a credential and says an OAuth problem', () => {
+    const oauth = { ...NO_OAUTH, grant: 'authorization_code' } as const;
+    expect(checkServer({ ...draft, secrets: 'LINEAR_TOKEN', oauth })).toEqual({ problem: 'oauthCredential' });
+  });
+
+  it('sends no OAuth when none was chosen', () => {
+    expect(checkServer(draft)).toEqual({
+      server: {
+        name: 'figma',
+        url: 'https://mcp.figma.com/mcp',
+        transport: 'http',
+        secretNames: [],
+        enabled: true,
+        scope: 'shared',
+      },
+    });
+  });
+});
+
+describe('the OAuth words', () => {
+  it('knows its grants and client authentications, and no other', () => {
+    expect([isOAuthGrant('client_credentials'), isOAuthGrant('password')]).toEqual([true, false]);
+    expect([isClientAuth('none'), isClientAuth('private_key_jwt')]).toEqual([true, false]);
+    expect([isScope('read write'), isScope('')].map(Boolean)).toEqual([true, false]);
   });
 });

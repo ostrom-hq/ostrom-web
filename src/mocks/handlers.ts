@@ -200,6 +200,7 @@ import {
   initialMcpCalls,
   initialMcpHosted,
   initialMcpPolicies,
+  initialMcpConnections,
   initialMcpServers,
   initialSecrets,
 } from '@/mocks/fixtures/tools';
@@ -237,6 +238,7 @@ import {
 } from '@/mocks/cloudConversation';
 import { createMcpHostedHandlers, type McpHostedState } from '@/mocks/mcpHosted';
 import { createEnvironmentHandlers, type EnvironmentState } from '@/mocks/environment';
+import { createMcpOAuthHandlers, type McpOAuthState, oauthFrom } from '@/mocks/mcpOAuth';
 import { createPersonalMcpHandlers, type PersonalMcpState } from '@/mocks/personalMcp';
 import {
   initialEnvironmentAssignments,
@@ -296,6 +298,7 @@ export interface MockDb
     DeviceState,
     EnvironmentState,
     PersonalMcpState,
+    McpOAuthState,
     NotificationsState,
     MemoryCurationState,
     ApiPricesState,
@@ -448,6 +451,7 @@ export function createMockDb(): MockDb {
     rules: initialRules(),
     decisions: initialDecisions(),
     mcpServers: initialMcpServers(),
+    mcpConnections: initialMcpConnections(),
     secrets: initialSecrets(),
     mcpCalls: initialMcpCalls(),
     mcpHosted: initialMcpHosted(),
@@ -551,6 +555,7 @@ function serverFrom(write: z.infer<typeof zMcpServerWrite>): McpServerDto {
   if (write.enabled !== undefined) server.enabled = write.enabled;
   if (write.secretNames !== undefined) server.secretNames = write.secretNames;
   if (write.tools !== undefined) server.tools = write.tools;
+  if (write.oauth !== undefined && write.oauth !== null) server.oauth = oauthFrom(write.oauth);
   return server;
 }
 /** Secrets are environment variables in the agent's sandbox: CAPITALS, digits and underscores. */
@@ -1399,6 +1404,12 @@ export function createHandlers(db: MockDb, now: () => Date = () => new Date()): 
       inDemoOrg: (request) => organizationOf(db, request).id === db.organization.id,
       stale: () => now().getTime() - db.signedInAt > FRESH_SIGN_IN_MS,
       me: () => MEMBER_IDS.maya,
+    }),
+    ...createMcpOAuthHandlers(() => db, {
+      manages: (request) => managesMembers(demoRoleIn(db, organizationOf(db, request), now)),
+      inDemoOrg: (request) => organizationOf(db, request).id === db.organization.id,
+      stale: () => now().getTime() - db.signedInAt > FRESH_SIGN_IN_MS,
+      now,
     }),
     ...createMcpHostedHandlers(
       () => db,

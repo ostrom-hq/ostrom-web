@@ -17,7 +17,13 @@ import {
   rotateSecretMutation,
   saveMcpServerMutation,
 } from '@gen/api/@tanstack/react-query.gen';
-import type { McpCallDto, McpHostedProcessDto, McpServerDto, SecretResponse } from '@gen/api/types.gen';
+import type {
+  McpCallDto,
+  McpHostedProcessDto,
+  McpOAuthDto,
+  McpServerDto,
+  SecretResponse,
+} from '@gen/api/types.gen';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useCallback } from 'react';
 import { failureOf } from '@/shared/api/failureOf';
@@ -66,6 +72,8 @@ export interface McpChangeViewModel {
   readonly add: (server: McpServerDto, onDone: () => void) => void;
   readonly toggle: (server: McpServerDto) => void;
   readonly remove: (name: string) => void;
+  /** The OAuth setup is fixed at creation: only the secret holding its client secret changes. */
+  readonly changeClientSecret: (server: McpServerDto, oauth: McpOAuthDto, secret: string) => void;
   /** The server being saved, or `true` while one is added. */
   readonly pending: string | true | undefined;
   readonly failure: Error | undefined;
@@ -106,10 +114,22 @@ export function useMcpChange(): McpChangeViewModel {
     },
     [dropMutate, resetCreate, resetSave],
   );
+  const changeClientSecret = useCallback(
+    (server: McpServerDto, oauth: McpOAuthDto, secret: string) => {
+      resetCreate();
+      resetDrop();
+      saveMutate({
+        path: { name: server.name },
+        body: { ...server, oauth: { ...oauth, clientSecret: secret } },
+      });
+    },
+    [saveMutate, resetCreate, resetDrop],
+  );
   return {
     add,
     toggle,
     remove,
+    changeClientSecret,
     pending: create.isPending
       ? true
       : save.isPending

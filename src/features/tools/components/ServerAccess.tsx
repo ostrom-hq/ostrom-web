@@ -16,6 +16,7 @@ import { LoadState } from '@/shared/ui/Screen';
 import { ANY_TOOL, memberLabel } from '../model';
 import { useServerAccess, useServerAccessChange } from '../useMcpAccess';
 import { AssignForm } from './AssignForm';
+import { ConnectionLine } from './ConnectionState';
 import { PolicyForm } from './PolicyForm';
 import { FailureText } from '@/shared/ui/FailureText';
 
@@ -151,6 +152,7 @@ function AssignmentRow({ assignment, members, busy, onRemove }: AssignmentRowPro
             .filter((part) => part !== undefined)
             .join(' · ')}
         </span>
+        <ConnectionLine state={assignment.connection} />
       </span>
       <span className="o-row__end">
         <ConfirmButton

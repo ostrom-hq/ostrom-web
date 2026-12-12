@@ -48,6 +48,9 @@ function PersonalMcp(): ReactElement {
                     remove: () => {
                       change.remove(server.name);
                     },
+                    changeClientSecret: (oauth, secret) => {
+                      change.changeClientSecret(server, oauth, secret);
+                    },
                   }}
                 />
               ))}

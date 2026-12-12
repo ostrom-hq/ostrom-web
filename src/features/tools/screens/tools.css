@@ -45,3 +45,14 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
 }
+/* A fieldset sizes itself to its content by default: on a phone it must shrink to the card, not push the page wide. */
+.tl-oauth {
+  min-width: 0;
+  margin: 0;
+  padding: var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+.tl-oauth .o-input {
+  max-width: 100%;
+}
