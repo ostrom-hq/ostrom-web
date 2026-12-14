@@ -55,7 +55,7 @@ import {
   verifyReceipt,
   verifySignInEmail,
 } from '@gen/api/sdk.gen';
-import type { Approval } from '@gen/api/types.gen';
+import type { Approval, CloudSessionApproval, CloudSessionResponse } from '@gen/api/types.gen';
 import { zPublicKeyResponse, zReceipt } from '@gen/api/zod.gen';
 import { z } from 'zod/mini';
 import { isApiFailure } from '@/shared/api/ApiFailure';
@@ -74,6 +74,13 @@ import {
 } from '@/mocks/handlers';
 import { createMockServer } from '@/mocks/node';
 import { setDemoRole } from '@/mocks/orgs';
+
+// POST /cloud/sessions answers a session, or, for a session's own request to start another, the owner's wait
+// (CloudSessionApproval, openapi 0.1.3697). A member's request, as here, always gets the session.
+const asSession = (data: CloudSessionResponse | CloudSessionApproval): CloudSessionResponse => {
+  if ('waitId' in data) throw new Error(`expected a session, got the owner's wait ${data.waitId}`);
+  return data;
+};
 
 const { server, db } = createMockServer();
 const NOW = new Date('2026-10-30T08:00:00.000Z');
@@ -1182,7 +1189,7 @@ describe('mock cloud agents and automations', () => {
       body: { agent: 'claude', prompt: 'x', name: ' ' },
       throwOnError: true,
     });
-    expect(bare.data.name).toMatch(/^claude · cs-\d+$/);
+    expect(asSession(bare.data).name).toMatch(/^claude · cs-\d+$/);
     const interactive = await createCloudSession({ body: { agent: 'codex' }, throwOnError: true });
     expect(interactive.data.status).toBe('queued');
     const bad = await fetch('http://ostrom.test/api/v1/cloud/sessions', { method: 'POST', body: '{}' });
@@ -1200,9 +1207,9 @@ describe('mock cloud agents and automations', () => {
         message: 'Unknown agent claude-code: use claude, codex, opencode, gemini, shell.',
       },
     });
-    expect((await createCloudSession({ body: { agent: 'shell' }, throwOnError: true })).data.agent).toBe(
-      'shell',
-    );
+    expect(
+      asSession((await createCloudSession({ body: { agent: 'shell' }, throwOnError: true })).data).agent,
+    ).toBe('shell');
     // The document has no status filter; the demo still honours it, for a console that sends it.
     const queued = zItems.parse(
       await (await fetch('http://ostrom.test/api/v1/cloud/sessions?status=queued')).json(),
@@ -1217,13 +1224,13 @@ describe('mock cloud agents and automations', () => {
       setup: { start: ['make dev'] },
     };
     const recipe = await createCloudSession({ body: { agent: 'claude', environment }, throwOnError: true });
-    expect(recipe.data.environment).toEqual(environment);
+    expect(asSession(recipe.data).environment).toEqual(environment);
     const legacy = await createCloudSession({
       body: { agent: 'claude', repo: 'https://github.com/acme/web', ref: 'main' },
       throwOnError: true,
     });
     expect(legacy.data).toMatchObject({ repo: 'https://github.com/acme/web', ref: 'main' });
-    expect(legacy.data.environment).toBeUndefined();
+    expect(asSession(legacy.data).environment).toBeUndefined();
     // A recipe without repositories goes with the older repository.
     const together = await createCloudSession({
       body: {
@@ -1233,12 +1240,15 @@ describe('mock cloud agents and automations', () => {
       },
       throwOnError: true,
     });
-    expect(together.data.environment).toEqual({ requireGitHub: true, setup: { create: ['make deps'] } });
+    expect(asSession(together.data).environment).toEqual({
+      requireGitHub: true,
+      setup: { create: ['make deps'] },
+    });
     const named = await createCloudSession({
       body: { agent: 'claude', environment: { requiredVariables: ['NPM_TOKEN'] } },
       throwOnError: true,
     });
-    expect(named.data.environment).toEqual({ requiredVariables: ['NPM_TOKEN'] });
+    expect(asSession(named.data).environment).toEqual({ requiredVariables: ['NPM_TOKEN'] });
     const both = await fetch('http://ostrom.test/api/v1/cloud/sessions', {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
