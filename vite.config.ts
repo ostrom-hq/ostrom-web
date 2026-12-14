@@ -345,7 +345,7 @@ function preloadBoot(): Plugin {
 /**
  * What each chunk is made of, module by module, as the build rendered it (bytes before compression): written to
  * `.vite/modules.json` beside the manifest, and only when the manifest is asked for (the budget's build, never the
- * image's), for scripts/bundle-budget.ts to name what weighs most in the first download.
+ * image's), for scripts/download-report.ts to name what weighs most in the first download.
  */
 function reportModules(): Plugin {
   let manifest = false;
@@ -423,7 +423,7 @@ export default defineConfig({
       // A schema is a call (`z.object(…)`), which the build keeps by default even when nothing reads it: the API's
       // 1 032 generated schemas (gen/api/zod.gen.ts) all came in the first download. Every `z.…` call is taken for
       // pure, so a schema nothing reads is dropped. zod's configuration is called as `config(…)` for that reason
-      // (src/shared/lib/zodConfig.ts), and scripts/bundle-budget.ts fails a build where it is gone.
+      // (src/shared/lib/zodConfig.ts), and scripts/download-report.ts fails a build where it is gone.
       treeshake: { manualPureFunctions: ['z'] },
       output: {
         codeSplitting: {

@@ -8,6 +8,6 @@ test-results
 .env*.local
 dist-real
 playwright-report-real
-dist-budget
+dist-report
 # The API document, fetched from @ostrom-hq/openapi by `pnpm openapi:fetch`
 .ostrom/

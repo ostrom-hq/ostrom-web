@@ -14,7 +14,7 @@ export default defineConfig(
     ignores: [
       'dist',
       'dist-real',
-      'dist-budget',
+      'dist-report',
       'playwright-report-real',
       'coverage',
       'playwright-report',

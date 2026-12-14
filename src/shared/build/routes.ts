@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// No import: vite.config.ts and scripts/bundle-budget.ts read this file too, without the app's `@` alias.
+// No import: vite.config.ts and scripts/download-report.ts read this file too, without the app's `@` alias.
 
 /**
  * The routes whose screens are in the first download on purpose (src/app/router.ts says why), and `/login`, which has

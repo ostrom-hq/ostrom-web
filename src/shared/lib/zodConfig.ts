@@ -7,6 +7,6 @@ import { config } from 'zod/mini';
  * reported violation. jitless skips both: parsing is interpreted and the policy stays strict.
  *
  * `config`, not `z.config`: the build takes every `z.…` call for pure, to drop the schemas nothing uses (vite.config.ts,
- * `manualPureFunctions`), and would drop this one with them. scripts/bundle-budget.ts fails a build without it.
+ * `manualPureFunctions`), and would drop this one with them. scripts/download-report.ts fails a build without it.
  */
 config({ jitless: true });
