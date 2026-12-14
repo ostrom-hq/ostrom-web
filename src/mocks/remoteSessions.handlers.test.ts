@@ -1,9 +1,17 @@
 // SPDX-License-Identifier: Apache-2.0
 import { createCloudSession, listDeviceFolders, listResumableSessions } from '@gen/api/sdk.gen';
+import type { CloudSessionApproval, CloudSessionResponse } from '@gen/api/types.gen';
 import { resetMockDb } from '@/mocks/handlers';
 import { createMockServer } from '@/mocks/node';
 import { isApiFailure } from '@/shared/api/ApiFailure';
 import { configureApiClient } from '@/shared/api/apiClient';
+
+// POST /cloud/sessions answers a session, or, for a session's own request to start another, the owner's wait
+// (CloudSessionApproval, openapi 0.1.3697). A member's request, as here, always gets the session.
+const asSession = (data: CloudSessionResponse | CloudSessionApproval): CloudSessionResponse => {
+  if ('waitId' in data) throw new Error(`expected a session, got the owner's wait ${data.waitId}`);
+  return data;
+};
 
 const { server, db } = createMockServer();
 const API = 'http://ostrom.test';
@@ -99,7 +107,7 @@ describe('a session started on a device', () => {
         permissionMode: 'ask',
       },
     });
-    expect(data.model).toBeUndefined();
+    expect(asSession(data).model).toBeUndefined();
     db.devices[0] = { ...db.devices[0], id: 'dev-on', name: 'On', platform: 'macos', osVersion: '26' };
     const named = await create({
       deviceId: 'dev-on',

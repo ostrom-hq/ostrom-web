@@ -606,7 +606,8 @@ export const zCloudSessionResponse = z.object({
     createdBy: z.nullish(zCloudAttributionDto),
     launchId: z.nullish(z.string()),
     automationId: z.nullish(z.string()),
-    runId: z.nullish(z.string())
+    runId: z.nullish(z.string()),
+    labels: z.nullish(z.record(z.string(), z.string()))
 });
 
 /**
@@ -964,6 +965,23 @@ export const zDaemonPresenceResponse = z.object({
 });
 
 /**
+ * DeviceFolderResponse
+ */
+export const zDeviceFolderResponse = z.object({
+    id: z.string(),
+    name: z.string(),
+    label: z.nullish(z.string())
+});
+
+/**
+ * HostedSessionsResponse
+ */
+export const zHostedSessionsResponse = z.object({
+    running: z.int(),
+    paused: z.int()
+});
+
+/**
  * DeviceResponse
  */
 export const zDeviceResponse = z.object({
@@ -980,7 +998,9 @@ export const zDeviceResponse = z.object({
     lastLoginAt: z.nullish(z.string()),
     activeSessions: z.nullish(z.int()),
     current: z.nullish(z.boolean()),
-    daemon: z.nullish(zDaemonPresenceResponse)
+    daemon: z.nullish(zDaemonPresenceResponse),
+    folders: z.nullish(z.array(zDeviceFolderResponse)),
+    sessions: z.nullish(zHostedSessionsResponse)
 });
 
 /**
@@ -3499,7 +3519,16 @@ export const zCreateCloudSessionRequest = z.object({
     deviceId: z.nullish(z.string()),
     folderId: z.nullish(z.string()),
     resumeSessionId: z.nullish(z.string()),
-    launchId: z.nullish(z.string())
+    launchId: z.nullish(z.string()),
+    labels: z.nullish(z.record(z.string(), z.string()))
+});
+
+/**
+ * CloudSessionApproval
+ */
+export const zCloudSessionApproval = z.object({
+    waitId: z.string(),
+    status: z.optional(z.string())
 });
 
 /**
@@ -3509,6 +3538,29 @@ export const zCloudHostResponse = z.object({
     orgId: z.string(),
     epoch: z.int(),
     session: zCloudSessionResponse
+});
+
+/**
+ * SendAgentMessageRequest
+ */
+export const zSendAgentMessageRequest = z.object({
+    text: z.string(),
+    fromSessionId: z.nullish(z.string()),
+    replyTo: z.nullish(z.string()),
+    expectReply: z.optional(z.boolean()),
+    timeoutSeconds: z.nullish(z.int()),
+    clientMessageId: z.nullish(z.string())
+});
+
+/**
+ * AgentMessage
+ */
+export const zAgentMessage = z.object({
+    messageId: z.string(),
+    sessionId: z.string(),
+    waitId: z.nullish(z.string()),
+    repliedTo: z.nullish(z.string()),
+    replyClosed: z.optional(z.boolean())
 });
 
 /**
@@ -6880,6 +6932,10 @@ export const zListDevicesHeaders = z.pipe(z.transform(fromHeaders(['Ostrom-Org']
     'Ostrom-Org': z.optional(z.string())
 }));
 
+export const zListDevicesQuery = z.object({
+    include: z.optional(z.string())
+});
+
 /**
  * The workstations.
  */
@@ -6922,6 +6978,10 @@ export const zListMemberDevicesHeaders = z.pipe(z.transform(fromHeaders(['Ostrom
 
 export const zListMemberDevicesPath = z.object({
     memberId: z.string()
+});
+
+export const zListMemberDevicesQuery = z.object({
+    include: z.optional(z.string())
 });
 
 /**
@@ -9713,7 +9773,8 @@ export const zListCloudSessionsQuery = z.object({
     kind: z.optional(z.array(z.string())),
     owner: z.optional(z.string()),
     status: z.optional(z.array(z.string())),
-    scope: z.optional(z.string())
+    scope: z.optional(z.string()),
+    label: z.optional(z.array(z.string()))
 });
 
 /**
@@ -9735,10 +9796,13 @@ export const zCreateCloudSessionHeaders = z.pipe(z.transform(fromHeaders(['Ostro
     'Idempotency-Key': z.optional(z.string())
 }));
 
-/**
- * The session, created.
- */
-export const zCreateCloudSessionResponse = zCloudSessionResponse;
+export const zCreateCloudSessionResponse = z.union([
+    zCloudSessionResponse,
+    z.union([
+        zCloudSessionResponse,
+        zCloudSessionApproval
+    ])
+]);
 
 export const zHostCloudSessionHeaders = z.pipe(z.transform(fromHeaders(['Ostrom-Org'])), z.object({
     'Ostrom-Org': z.optional(z.string())
@@ -9807,6 +9871,24 @@ export const zResumeCloudSessionPath = z.object({
  * Accepted, the reconciler starts a new execution.
  */
 export const zResumeCloudSessionResponse = zCloudSessionResponse;
+
+/**
+ * The message.
+ */
+export const zSendAgentMessageBody = zSendAgentMessageRequest;
+
+export const zSendAgentMessageHeaders = z.pipe(z.transform(fromHeaders(['Ostrom-Org'])), z.object({
+    'Ostrom-Org': z.optional(z.string())
+}));
+
+export const zSendAgentMessagePath = z.object({
+    id: z.string()
+});
+
+/**
+ * The message was queued, or answered the question it replies to.
+ */
+export const zSendAgentMessageResponse = zAgentMessage;
 
 /**
  * The access: `owner`, `shared` or `none`.

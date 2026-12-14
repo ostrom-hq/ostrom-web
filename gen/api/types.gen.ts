@@ -597,6 +597,9 @@ export type CloudSessionResponse = {
     launchId?: string | null;
     automationId?: string | null;
     runId?: string | null;
+    labels?: {
+        [key: string]: string;
+    } | null;
 };
 
 /**
@@ -960,6 +963,23 @@ export type DaemonPresenceResponse = {
 };
 
 /**
+ * DeviceFolderResponse
+ */
+export type DeviceFolderResponse = {
+    id: string;
+    name: string;
+    label?: string | null;
+};
+
+/**
+ * HostedSessionsResponse
+ */
+export type HostedSessionsResponse = {
+    running: number;
+    paused: number;
+};
+
+/**
  * DeviceResponse
  */
 export type DeviceResponse = {
@@ -977,6 +997,8 @@ export type DeviceResponse = {
     activeSessions?: number | null;
     current?: boolean | null;
     daemon?: DaemonPresenceResponse | null;
+    folders?: Array<DeviceFolderResponse> | null;
+    sessions?: HostedSessionsResponse | null;
 };
 
 /**
@@ -3513,6 +3535,17 @@ export type CreateCloudSessionRequest = {
     folderId?: string | null;
     resumeSessionId?: string | null;
     launchId?: string | null;
+    labels?: {
+        [key: string]: string;
+    } | null;
+};
+
+/**
+ * CloudSessionApproval
+ */
+export type CloudSessionApproval = {
+    waitId: string;
+    status?: string;
 };
 
 /**
@@ -3522,6 +3555,29 @@ export type CloudHostResponse = {
     orgId: string;
     epoch: number;
     session: CloudSessionResponse;
+};
+
+/**
+ * SendAgentMessageRequest
+ */
+export type SendAgentMessageRequest = {
+    text: string;
+    fromSessionId?: string | null;
+    replyTo?: string | null;
+    expectReply?: boolean;
+    timeoutSeconds?: number | null;
+    clientMessageId?: string | null;
+};
+
+/**
+ * AgentMessage
+ */
+export type AgentMessage = {
+    messageId: string;
+    sessionId: string;
+    waitId?: string | null;
+    repliedTo?: string | null;
+    replyClosed?: boolean;
 };
 
 /**
@@ -8883,23 +8939,36 @@ export type ListDevicesData = {
         'Ostrom-Org'?: string;
     };
     path?: never;
-    query?: never;
+    query?: {
+        /**
+         * Comma-separated details to add: `folders`, `sessions`.
+         */
+        include?: string;
+    };
     url: '/api/v1/devices';
 };
 
 export type ListDevicesErrors = {
     /**
+     * An unknown `include` (`invalid_query`).
+     */
+    400: ApiError;
+    /**
      * No credential, or an unknown, expired or revoked one (`unauthorized`).
      */
     401: ApiError;
     /**
-     * The credential may not call this operation (`forbidden`).
+     * Neither a browser session nor the CLI's sign-in (`session_required`), or an agent token that may not act as its session (`credential_scope`). Also: the credential may not call this operation (`forbidden`).
      */
     403: ApiError;
     /**
      * The caller is not a member of the organization `Ostrom-Org` names (`not_found`).
      */
     404: ApiError;
+    /**
+     * `include=sessions` from a member of several organizations whose request names none (`org_required`).
+     */
+    409: ApiError;
     /**
      * An unexpected server error (`internal_error`). Retry later.
      */
@@ -9046,11 +9115,20 @@ export type ListMemberDevicesData = {
          */
         memberId: string;
     };
-    query?: never;
+    query?: {
+        /**
+         * Comma-separated details to add: `folders`, `sessions`.
+         */
+        include?: string;
+    };
     url: '/api/v1/members/{memberId}/devices';
 };
 
 export type ListMemberDevicesErrors = {
+    /**
+     * An unknown `include` (`invalid_query`).
+     */
+    400: ApiError;
     /**
      * No credential, or an unknown, expired or revoked one (`unauthorized`).
      */
@@ -20833,13 +20911,17 @@ export type ListCloudSessionsData = {
          * `own` (the caller's sessions, the default) or `org` (the organization's directory).
          */
         scope?: string;
+        /**
+         * Only sessions with these labels, each as `key=value`; repeat it for several.
+         */
+        label?: Array<string>;
     };
     url: '/api/v1/cloud/sessions';
 };
 
 export type ListCloudSessionsErrors = {
     /**
-     * An unknown `kind` (`invalid_kind`) or `status` (`invalid_state`), `owner` or `scope` sent more than once, an unknown `scope`, a filter with `scope=org`, or an `owner` of the directory that is neither a member id nor a login (`invalid_query`).
+     * An unknown `kind` (`invalid_kind`) or `status` (`invalid_state`), a `label` that is not a well-formed `key=value` or more than 16 of them (`invalid_label`), `owner` or `scope` sent more than once, an unknown `scope`, a filter with `scope=org`, or an `owner` of the directory that is neither a member id nor a login (`invalid_query`).
      */
     400: ApiError;
     /**
@@ -20901,7 +20983,7 @@ export type CreateCloudSessionData = {
 
 export type CreateCloudSessionErrors = {
     /**
-     * A malformed `Idempotency-Key`, an unknown `kind`, or fields that do not fit the kind (`invalid_request`, `invalid_kind`, `invalid_session`, `invalid_mode`, `invalid_launch`). Also: the body is not the expected JSON object (`invalid_request`).
+     * A malformed `Idempotency-Key`, an unknown `kind`, fields that do not fit the kind (`invalid_request`, `invalid_kind`, `invalid_session`, `invalid_mode`, `invalid_launch`), or malformed labels (`invalid_label`); for a session's request, no `Idempotency-Key` (`idempotency_key_required`), no device or folder to start on (`invalid_device`, `invalid_folder`), no prompt or a longer one (`invalid_message`), or an unknown permission mode (`invalid_permission_mode`). Also: the body is not the expected JSON object (`invalid_request`).
      */
     400: ApiError;
     /**
@@ -20913,19 +20995,19 @@ export type CreateCloudSessionErrors = {
      */
     402: ApiError;
     /**
-     * A cloud profile not assigned to the owner (`profile_unassigned`), an image the profile does not allow (`image_not_allowed`), or cloud sessions closed to the organization (`forbidden`). Also: the credential may not call this operation (`forbidden`).
+     * A cloud profile not assigned to the owner (`profile_unassigned`), an image the profile does not allow (`image_not_allowed`), or cloud sessions closed to the organization (`forbidden`); for a session's request, an agent token without `sessions:session`, whose launch ended, that runs in no session, or a server that does not let sessions start sessions (`credential_scope`), or a permission mode above the asking session's (`permission_mode_above_parent`). Also: the credential may not call this operation (`forbidden`).
      */
     403: ApiError;
     /**
-     * No cloud profile has the `profileId` (`cloud_profile_not_found`), no running launch of the caller's has the `launchId` (`launch_not_found`), or the caller is no member of an organization the request can act in (`not_found`).
+     * No cloud profile has the `profileId` (`cloud_profile_not_found`), no running launch of the caller's has the `launchId` (`launch_not_found`), the caller is no member of an organization the request can act in (`not_found`), or, for a session's request, the device is not one of its owner's (`device_not_found`).
      */
     404: ApiError;
     /**
-     * The profile's cluster is gone or its namespace is no longer allowed (`cluster_unavailable`, `namespace_not_allowed`), or the owner already keeps the instance's `maxRetainedSessionsPerMember` cloud sessions, paused ones included (`cloud_session_limit`).
+     * The profile's cluster is gone or its namespace is no longer allowed (`cluster_unavailable`, `namespace_not_allowed`), the owner already keeps the instance's `maxRetainedSessionsPerMember` cloud sessions, paused ones included (`cloud_session_limit`), or, for a session's request, the asking session has ended (`session_not_running`), the device is offline (`device_offline`), or the asking session holds as many open waits as it may (`conflict`).
      */
     409: ApiError;
     /**
-     * The `Idempotency-Key` was used with another request (`idempotency_conflict`), no profile was named while the owner may use several or none (`profile_required`), a remote session without a device (`remote_requires_device`), or a session created for another member with an environment that needs GitHub, which its owner has not allowed yet (`github_owner_consent`).
+     * The `Idempotency-Key` was used with another request (`idempotency_conflict`), no profile was named while the owner may use several or none (`profile_required`), a remote session without a device (`remote_requires_device`), or a session created for another member with an environment that needs GitHub, which its owner has not allowed yet (`github_owner_consent`); for a session's request, its owner is no longer an active member (`invalid_effective_member`) or the folder is not published (`folder_not_published`).
      */
     422: ApiError;
     /**
@@ -20946,9 +21028,9 @@ export type CreateCloudSessionResponses = {
      */
     201: CloudSessionResponse;
     /**
-     * The session this `Idempotency-Key` created, as it is now, with `Idempotency-Replayed: true`.
+     * The session this `Idempotency-Key` created, as it is now, with `Idempotency-Replayed: true` (`CloudSessionResponse`); or, for a session's request to start another, the owner's wait (`CloudSessionApproval`), `Idempotency-Replayed: true` when an earlier request with the key opened it.
      */
-    202: CloudSessionResponse;
+    202: CloudSessionResponse | CloudSessionApproval;
 };
 
 export type CreateCloudSessionResponse = CreateCloudSessionResponses[keyof CreateCloudSessionResponses];
@@ -21248,6 +21330,77 @@ export type ResumeCloudSessionResponses = {
 };
 
 export type ResumeCloudSessionResponse = ResumeCloudSessionResponses[keyof ResumeCloudSessionResponses];
+
+export type SendAgentMessageData = {
+    /**
+     * The message.
+     */
+    body: SendAgentMessageRequest;
+    headers?: {
+        /**
+         * The id of the organization the request acts in. Required when the signed-in person is a member of several organizations; without it, a person with exactly one active membership acts in that organization. Missing while several memberships are active, 409 `org_required` (`error.type`, the usual `ApiError` body); an organization the person is not a member of, 404, as for anything of another organization. A token bound to one organization (device, agent, runner, service key) acts in its own organization.
+         */
+        'Ostrom-Org'?: string;
+    };
+    path: {
+        /**
+         * The cloud session's id.
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/cloud/sessions/{id}/agent-messages';
+};
+
+export type SendAgentMessageErrors = {
+    /**
+     * An empty or too long text, control characters, a timeout or a `clientMessageId` out of bounds, no `fromSessionId` for a person's credential (`invalid_message`), or a session writing to itself (`invalid_target`). Also: the body is not the expected JSON object (`invalid_request`).
+     */
+    400: ApiError;
+    /**
+     * No credential, or an unknown, expired or revoked one (`unauthorized`).
+     */
+    401: ApiError;
+    /**
+     * A credential without `cloud:write`, or an agent token without `sessions:session`, whose launch ended, or that runs in no session (`credential_scope`); cloud sessions closed to the organization (`forbidden`). Also: the credential may not call this operation (`forbidden`).
+     */
+    403: ApiError;
+    /**
+     * No such session in the organization, or a sending session that is not the caller's.
+     */
+    404: ApiError;
+    /**
+     * Either session has ended (`session_ended`), the recipient is changing owner (`session_transferring`), its owner is no longer an active member (`recipient_unavailable`), its agent runs in a terminal (`terminal_session`), the sending session holds 20 open waits (`conflict`).
+     */
+    409: ApiError;
+    /**
+     * `replyTo` names no message the recipient session sent to the sender and waits an answer for (`invalid_reply`).
+     */
+    422: ApiError;
+    /**
+     * Over 30 messages an hour from the session (`agent_message_rate_limit`).
+     */
+    429: ApiError;
+    /**
+     * An unexpected server error (`internal_error`). Retry later.
+     */
+    500: ApiError;
+    /**
+     * Any other error, in the same envelope.
+     */
+    default: ApiError;
+};
+
+export type SendAgentMessageError = SendAgentMessageErrors[keyof SendAgentMessageErrors];
+
+export type SendAgentMessageResponses = {
+    /**
+     * The message was queued, or answered the question it replies to.
+     */
+    202: AgentMessage;
+};
+
+export type SendAgentMessageResponse = SendAgentMessageResponses[keyof SendAgentMessageResponses];
 
 export type SetCloudSessionGithubAccessData = {
     /**
