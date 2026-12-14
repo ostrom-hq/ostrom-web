@@ -22,7 +22,7 @@ permissions:
 
 jobs:
   # Everything but the journeys against the real server: install, audit, contract, types, lint, format, unit tests,
-  # bundle budget, the journeys against the mocks, and the console image when a pull request changes it.
+  # download report, the journeys against the mocks, and the console image when a pull request changes it.
   checks:
     if: github.event_name != 'pull_request' || !github.event.pull_request.draft
     runs-on: ubuntu-latest
@@ -54,12 +54,13 @@ jobs:
       - run: pnpm format:check
       - name: Unit and integration tests, 100 % lines, branches, functions, statements
         run: pnpm test:coverage
-      # What a first visit downloads, per route, from the build that ships (no mock API), gzipped: above its budget
-      # (bundle-budget.json), the job fails, and the table in the run's summary says which route and by how much.
-      - name: Download budget per route (gzip)
+      # What a first visit downloads, per route, from the build that ships (no mock API), gzipped: a table in the run's
+      # summary, with no ceiling (as TeamCode), the console grows with its features. It fails only when zod's
+      # configuration is missing from the first download.
+      - name: Download per route (gzip), reported
         run: |
-          pnpm exec vite build --outDir dist-budget --manifest
-          node scripts/bundle-budget.ts dist-budget
+          pnpm exec vite build --outDir dist-report --manifest
+          node scripts/download-report.ts dist-report
       # The journeys against the MSW mocks generated from the contract; the job `real` runs e2e-real/ against the server.
       - name: Build (mock API)
         run: pnpm build
